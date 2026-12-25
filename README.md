@@ -4,6 +4,8 @@
 
 A reverse proxy that keeps Indian personal data out of LLM API calls. It swaps Aadhaar, PAN, phone numbers, UPI IDs, emails and names for placeholders before a request leaves, then puts the originals back in the reply.
 
+**Status: complete** (December 2026). Everything in the [specification](docs/SPEC.md) is built and tested. It is a finished demonstration, not a product for real customer data: see [Limits](#limits).
+
 ```text
 You send       Priya Sharma, Aadhaar 2341 2341 2346, UPI priya@okaxis
 The LLM sees   <PERSON_1>, Aadhaar <AADHAAR_1>, UPI <UPI_1>
@@ -124,7 +126,7 @@ More detail: [architecture](docs/ARCHITECTURE.md), [specification and threat mod
 
 ## Results
 
-Measured on 220 synthetic prompts, written by an AI agent that never saw the detector. The detector was not tuned on them.
+Measured on 220 synthetic prompts, written by an AI agent that never saw the detector. The detector was not tuned on them, though their totals were checked several times during development.
 
 | Type | Labels | Precision | Recall | Prompts that leaked all or part of a value |
 |---|---|---|---|---|
@@ -144,6 +146,7 @@ Synthetic text is easier than real text, so expect lower scores in practice. See
 
 ## Limits
 
+- Names still leak, so do not send real customer data through it without further work and a test on your own kind of text.
 - It supports data minimisation under India's DPDP Act. **It does not make you compliant**, and reversible placeholders are not anonymisation.
 - It does not authenticate callers. Compose exposes it to your machine only; keep it on a trusted network.
 - Images, audio and files cannot be checked, so those requests are rejected.
