@@ -7,7 +7,7 @@ from presidio_analyzer import EntityRecognizer
 from presidio_analyzer.nlp_engine import NerModelConfiguration, NlpArtifacts, SpacyNlpEngine
 from presidio_analyzer.predefined_recognizers import SpacyRecognizer
 
-from pii_shield.names import NOT_NAMES
+from pii_shield.names import NOT_NAMES, ORDINARY_WORDS
 from pii_shield.recognizers import (
     AadhaarRecognizer,
     AnyEmailRecognizer,
@@ -141,7 +141,15 @@ class Detector:
                 if end <= start:
                     continue
                 span = Span(entity, start, end)
-                spans.extend(_names_in(span, folded) if entity == "PERSON" else [span])
+                if entity != "PERSON":
+                    spans.append(span)
+                    continue
+                for name in _names_in(span, folded):
+                    words = folded[name.start : name.end].split()
+                    if not isinstance(recognizer, SpacyRecognizer) or not ORDINARY_WORDS.issuperset(
+                        words
+                    ):
+                        spans.append(name)
         spans = _without_overlaps(spans, folded)
         if ranges is None:
             return spans

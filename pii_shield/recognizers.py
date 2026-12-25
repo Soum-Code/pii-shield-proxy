@@ -188,8 +188,9 @@ UPI_HANDLES = (
     "barodampay bandhan boi bpunity cbin cboi centralbank cmsidfc cnrb csbpay dbs dcb dlb "
     "equitas federal fbl fam finobank freecharge goaxb hdfcbank hdfcbankjd hsbc ibl icici "
     "idbi idfcbank idfcfirst ikwik indianbank indus indusind iob jio jiopay jupiteraxis "
-    "kaypay kbl kotak kvb mahb mairtel naviaxis obc okaxis okhdfcbank okicici oksbi paytm "
-    "payzapp pingpay pnb postbank postpaid pthdfc ptaxis ptsbi ptyes rajgovhdfcbank rapl rbl "
+    "kaypay kbl kotak kvb mahb mairtel naviaxis obc okaxis okbizaxis okbizicici "
+    "okhdfcbank okicici oksbi paytm payzapp pingpay pnb postbank postpaid pthdfc ptaxis ptsbi "
+    "ptyes rajgovhdfcbank rapl rbl "
     "sbi sc shriramhdfcbank sib slice superyes tapicici timecosmos trans uboi ucobank "
     "unionbank unionbankofindia upi utbi waaxis wahdfcbank waicici wasbi yapl ybl yes yesbank "
     "yespay yesg "
@@ -251,7 +252,9 @@ class NameCueRecognizer(EntityRecognizer):
             re.IGNORECASE,
         ),
         re.compile(
-            rf"\b(?:mr|mrs|ms|miss|dr|shri|shree|sri|smt|kumari|adv|prof|er)\b\.?[ ]({_FULL})",
+            r"\b(?:mr|mrs|ms|dr|shri|shree|sri|smt|kumari|adv|prof|er"
+            r"|miss(?! (?:school|class|work|you|me|it|him|her|this|that|any)\b))\b\.?[ ]"
+            rf"({_FULL})",
             re.IGNORECASE,
         ),
         re.compile(

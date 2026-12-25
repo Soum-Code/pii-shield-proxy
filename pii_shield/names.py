@@ -71,19 +71,19 @@ NAMES = frozenset(
     hansdak hansraj haokip harbans harbhajan harchand hardeep hardik haresh haridas hariharan harika
     harikrishnan harikumar harilal harinder harini harish harjeet harjit harman harmeet harnam
     haroon harpreet harsha harshad harshada harshal harshavardhan harshika harshit harshita
-    harshitha harshvardhan harshvardhini hasan haseena hasina hasnain hassan hassina hazarika hebbar
-    heena hegde hema hemalatha hemangi hemant hemanth hembram hemlata hemrom hetal hetvi hima himani
-    himanshu hingorani hiral hiralal hirok hitesh hmar hmingthanga hooda hoshiar hridya hrithik huda
-    humayun husain hussain hussein hyder ibomcha ibrahim idris ilango ilyas imnatemsu imran imtiaz
-    inamdar inayat inderjit indira indrajit indrani indu indulkar indumathi ipsita iqbal iqra irfan
-    irom irshad isha ishaan ishan ishani ishika ishita ishrat ishwar ismail iyengar iyenger iyer
-    jacob jadhav jagadeesh jagadish jagan jaganathan jagannath jagannathan jagdeep jagdish jaggi
-    jagjit jagmohan jagruti jagtap jahangir jahnavi jaideep jaidka jain jaiswal jakhar jamal jamatia
-    jambhulkar jamir jamsetji jamwal janaki janardan janardhan jangid jangra janorkar jariwala
-    jarnail jaskaran jaskirat jasleen jasmeet jaspreet jasvinder jaswant jaswinder jatav jatin
-    jatinder javed jaya jayachandran jayakumar jayalakshmi jayalalitha jayant jayanta jayanthi
+    harshitha harshvardhan harshvardhini harun hasan haseena hasina hasnain hassan hassina hazarika
+    hebbar heena hegde hema hemalatha hemangi hemant hemanth hembram hemlata hemrom hetal hetvi hima
+    himani himanshu hingorani hiral hiralal hirok hitesh hmar hmingthanga hooda hoshiar hridya
+    hrithik huda humayun husain hussain hussein hyder ibomcha ibrahim idris ilango ilyas imnatemsu
+    imran imtiaz inamdar inayat inderjit indira indrajit indrani indu indulkar indumathi ipsita
+    iqbal iqra irfan irom irshad isha ishaan ishan ishani ishika ishita ishrat ishwar ismail iyengar
+    iyenger iyer jacob jadhav jagadeesh jagadish jagan jaganathan jagannath jagannathan jagdeep
+    jagdish jaggi jagjit jagmohan jagruti jagtap jahangir jahnavi jaideep jaidka jain jaiswal jakhar
+    jamal jamatia jambhulkar jamir jamsetji jamwal janaki janardan janardhan jangid jangra janorkar
+    jariwala jarnail jaskaran jaskirat jasleen jasmeet jaspreet jasvinder jaswant jaswinder jatav
+    jatin jatinder javed jaya jayachandran jayakumar jayalakshmi jayalalitha jayant jayanta jayanthi
     jayanti jayaprakash jayaram jayaraman jayashree jayasuriya jaydeep jayesh jaywant jeetendra
-    jeevitha jena jennifer jerin jesudas jethmalani jethwa jha jhala jhanvi jhunjhunwala jibin
+    jeetu jeevitha jena jennifer jerin jesudas jethmalani jethwa jha jhala jhanvi jhunjhunwala jibin
     jignesh jijo jincy jinnah jitender jitendra jithin jobanpreet jobin joginder joglekar johnson
     jomon joseph joshi joshua joydeep juneja jyothi jyothilakshmi jyotika jyotirmayee jyotirmoy
     jyotsna kabir kabita kachari kachhap kadam kader kadian kailas kailash kajal kakati kakkar
@@ -283,23 +283,23 @@ CAPITALIZED_NAMES = frozenset(
     aastha adam adhikari aisha akbar alan albert alexander ali alice aman amar amir amrit amy anand
     anant angela ankush anna anne annu anthony anu ao appu arpan arthur arun arya asha asher badal
     bai bandana bandi barik barkha basil basudev bedi ben benjamin bharat bharati bhim bhola bina
-    bosco brahma brian bruce cama carlos carol chaitanya chakma chanda chandan chandni chandra
+    bosco brahma brian bruce cama carlos carol chaitanya chakma chand chanda chandan chandni chandra
     charles charu chawla chloe christopher clement cletus cyrus dalal daniel dar darji das david
     daya deb deep dennis dev devi dhar dhara dharam dharma diana dimple diwan dominic donald dorothy
     durga dutt edward edwin elias eliza elizabeth ella emily emma eric ethan evan faiz felix francis
     frank fred ganesh ganga garde gary gavin george gera gill girija gladys grace gul gulab gunjan
-    guru halima hamsa hannah hari harry helen henry hina horo hota hugo huma ian irani irene isaac
-    ivan jack jagat jai jalan james jane jasmin jasmine jason jaspal jean jeena jeevan jeff jerry
-    jessica jiban jim jindal jivan joan joel john jonathan jose joy juan jude juhi julia julie jyoti
-    kale kalyan kamal kanak kanta karen karuna karve kate kaveri kelly kevin khan kher khushi kiran
-    kohl koli krishna kumud kusum lakshmi lal lamba lata laura leah lele leon liam likhar lily linda
-    lisa lobo lucas lucy luke mahadev mala malay malti mandal mangal mangala mani mannat manu
+    guru halima hamsa hannah hari harry heera helen henry hina horo hota hugo huma ian irani irene
+    isaac ivan jack jagat jai jalan james jane jasmin jasmine jason jaspal jean jeena jeevan jeff
+    jerry jessica jiban jim jindal jivan joan joel john jonathan jose joy juan jude juhi julia julie
+    jyoti kale kalyan kamal kanak kanta karen karuna karve kate kaveri kelly kevin khan kher khushi
+    kiran kohl koli krishna kumud kusum lakshmi lal lamba lata laura leah lele leon liam likhar lily
+    linda lisa lobo lucas lucy luke mahadev mala malay malti mandal mangal mangala mani mannat manu
     margaret marie mario martha martin mary masih matthew maya megan mercy mia michael miguel mike
     mir mirza misal mistry modi moti mukta munni munshi musa muskan nahar nain naina naman nancy
     nanda nath nathan neil nelson nene netra nicholas nick nisha nitya noah noel nora ojas oliver
     olivia om oscar pai pal pamela pappu parag patricia patrick paul pereira peri peter philip pinky
-    pius pooja pragati prakriti prem puja pujari puri pushkar pushpa rachel rai raj raja raje rajni
-    rakshit ram rana rane rani rao rashi ratan ratna rebeca rebecca resham richard rita robert
+    pius piya pooja pragati prakriti prem puja pujari puri pushkar pushpa rachel rai raj raja raje
+    rajni rakshit ram rana rane rani rao rashi ratan ratna rebeca rebecca resham richard rita robert
     rodrigues roger ronald roque rose roy royston ruben ruby rupal ruth ryan sagar sagarika sahay
     saheb sahib salve sam samar samuel sandhya sandra sankalp sanskriti santa sara sarah saraswati
     sarma scott sean sebastian sen shanti sharda sharon shaun sheikh sheldon shiv shiva shree shubh
@@ -338,33 +338,44 @@ NOT_A_PERSON_AFTER = frozenset(
     """.split()
 )
 
-# Hinglish, English and Hindi words the language model mistakes for names.
+# Words, festivals and cities that are mistaken for names.
 NOT_NAMES = frozenset(
     """
     aadhaar aadhar aaj aana aap aapka aapke aapki aaya aaye aayega aayi ab abhi accha acha achha
-    admin agar aisa aise all and apka apna apne apni applicant are arey atm aunty aur aya baad baat
-    bana banana banao banaye band bank bas bata bataiye batana batao bataya beta beti bhai bhaiya
-    bhar bharna bharni bhej bheja bheje bhejna bhejne bhejo bhi bhool bilkul bimaar block bol bola
-    bole bolna bolo bolta bolte bot bua buddy but bye card chacha chachi chahie chahiye chal chala
-    chalo chhutti cod code colleague colleagues complaint customer cvv dada dadi dal dala de dear
-    dedo dekh dekha dekho dena dene didi dijiye dikha din diya diye do dobara docker dono dost
-    driver emi error everyone fail fees file folks for form from galat gaya gaye gayi ghar gst
-    guruji guys hai hain hello help hi hiring hisab ho hoga hogi hoon hota hr hu hua hue hui hum hun
-    id ifsc in invoice is iska iske iski isko issue itna jab jaise jaldi jana jao jata jo json ka
-    kab kahan kahin kaisa kaise kal kam kar karke karna karne karni karo karta karte karu karun
-    karunga ke ki kisi kisko kitna kitne ko koi kripya kuch kya kyc kyu kyun lag laga lagao le lekin
-    lena lene likh likha likhna likho liya liye lo log login madam mail main maine mama mami manager
-    mast mat mataji mausi me mein mera mere meri message meter mil mila mile milega mili mobile
-    mujhe mujhse mummy naam nahi nahin nai namaste name nana nani naya nhi no nomor not note number
-    of ok or order otp pahle paisa paise pan pandas papa par parcel pata pe pehle phir phone pin
-    pitaji please pls plz pnr poochho poora portal pura raha rahe rahi rakh rakhna rakho recipient
-    refund regards rent report retry roz ruk saath sab sabse sahi sakta sakte sakti samay sath se
-    send shaam shayad shukriya si sir sirf sms sorry status subah subject support tab tak team tha
-    thank thanks the theek thi thoda ticket time to toh tu tum tumhara uncle unka unko update upi
-    user uska uske uski usko utr vapas vo wala wale wali wapas whatsapp wo woh ya yaar yah ye yeh
-    yes zaroor zyada आधार और का कारण किसान की कृपया के को खाना गुरु तारीख दीदी नंबर नमस्ते नाम पत्नी
-    पत्र पर पिता पैन फोन बहन बीमा बोल भाई मंदिर माता मुझे में मेरा मेरी मेरे मैं रद्द रहा रही राज्य
-    श्री श्रीमती सरकार सीट से हूँ है हैं
+    admin agar agartala agra ahmedabad aisa aise aizawl all allahabad amritsar and apka apna apne
+    apni applicant are arey atm aunty aur aurangabad aya baad baat baisakhi bana banana banao banaye
+    band bangalore bank bas bata bataiye batana batao bataya bengaluru beta beti bhai bhaiya bhar
+    bharna bharni bhej bheja bheje bhejna bhejne bhejo bhi bhool bhopal bhubaneswar bilkul bimaar
+    biryani block bol bola bole bolna bolo bolta bolte bot branch bua buddy but bye card chacha
+    chachaji chachi chahie chahiye chal chala chalo chandigarh chennai chhath chhutti cod code
+    coimbatore colleague colleagues complaint concern customer cuttack cvv dada dadi dal dala de
+    dear december dedo deepavali dehradun dekh dekha dekho delhi dena dene didi dijiye dikha din
+    diwali diya diye do dob dobara docker dono dost driver dussehra editor eid ekadashi email emi
+    error everyone fail faridabad february fees file folks for form friday from galat gangtok gaya
+    gaye gayi gender ghar ghaziabad gst gurgaon gurugram guruji guwahati guys hai hain hamara hamare
+    hamari hello help hi hiring hisab ho hoga hogi holi hoon hota hr hu hua hue hui hum humara
+    humare humari hun hyderabad id ifsc imphal in indore inka inke inki invoice is iska iske iski
+    isko issue itanagar itna jab jaipur jaise jalandhar jaldi jalebi jana janmashtami january jao
+    jata jo jodhpur json july ka kab kahan kahin kaisa kaise kal kam kanpur kar karke karna karne
+    karni karo karta karte karu karun karunga ke ki kisi kisko kitna kitne ko kochi kohima koi
+    kolkata kottayam kozhikode kripya kuch kya kyc kyu kyun lag laga lagao le lekin lena lene likh
+    likha likhna likho liya liye lo log login lohri lucknow ludhiana madam madurai mail main maine
+    mama mami manager mangaluru march mast mat mataji mausaji mausi me meerut mein mera mere meri
+    message meter mil mila mile milega mili mobile monday muharram mujhe mujhse mumbai mummy mysore
+    mysuru naam nagpur nahi nahin nai namaste name nana nani nashik navaratri navratri naya nhi no
+    noc noida nomor not note november number october of ok onam or order otp pahle paisa paise pan
+    panaji pandas papa par parcel password pata patna pe pehle phir phone pin pitaji please pls plz
+    pnr pongal poochho poora portal prayagraj principal pune pura raha rahe rahi raipur rajdhani
+    rajkot rakh rakhna rakho ramadan ramzan ranchi recipient refund regards rent report retry roz
+    ruk saath sab sabse sahi sakta sakte sakti samay samosa sath saturday se send september shaam
+    sharbat shatabdi shayad shillong shimla shukriya si sir sirf sms sorry status subah subject
+    sunday support surat tab tak team tha thank thanks the theek thi thiruvananthapuram thoda
+    thrissur thursday ticket time tiruchirappalli to toh tu tuesday tum tumhara tumhare tumhari
+    udaipur ugadi uncle unka unke unki unko update upi user username uska uske uski usko utr
+    vadodara vande vapas varanasi vijayawada visakhapatnam vo wala wale wali wapas wednesday
+    whatsapp wo woh ya yaar yah ye yeh yes zaroor zyada आधार और का कारण किसान की कृपया के को खाना
+    गुरु तारीख दीदी नंबर नमस्ते नाम पत्नी पत्र पर पिता पैन फोन बहन बीमा बोल भाई मंदिर माता मुझे में
+    मेरा मेरी मेरे मैं रद्द रहा रही राज्य श्री श्रीमती सरकार सीट से हूँ है हैं
     """.split()
 )
 
@@ -375,3 +386,93 @@ DEVANAGARI_WORDS = frozenset(
     मधु माया रचना राज राजा लाल वंदना विद्या शक्ति संगीत सपना सरल सागर सूर्य सोना
     """.split()
 )
+
+# Hindi verbs in Latin letters, as every stem with every ending: likh + na, bol + unga.
+_VERB_STEMS = """
+    aa bach bacha badal badh baith bana band banwa bata bech beet bhar bhej bhijwa bhool bhul bit
+    bol bujh bula chal chhod chhor chuka chun chunn daal dal dar darr daud de dekh dho dhoond dhund
+    dikh dikha dilwa fail failta ga ghat ghoom ghum gir gira guzar haar has hat hata ja jal jala
+    jeet jod jud kah kar karwa kat keh kha kharid khel kho khol lag laut lauta lautaa le likh likhwa
+    maan maar man mana manaa mang mar mil muskura naach nikaal nikal padh pahunch pak paka pakad
+    phail pi pooch puch rah rakh reh ro rok ruk saaf samajh sambhal samjha seh sikh sikha so soch
+    sun tair tod toot tut ud uda uth utha yaad
+    """.split()
+_VERB_ENDINGS = """
+    a aa aana aane aani aata aate aati aaya aaye aayi aiye ao aunga aungi aya aye ayega ayegi ayenge
+    ayi ayiye e ega egi enge engi i iye iyega kar ke na ne ni o oge ogi oonga oongi ta te ti u un
+    unga ungi wana wane wani wao waya waye wayi ya ye yega yegi yenge yi yunga
+    """.split()
+
+# Ordinary words of Hinglish and similar mixes. The English language model often takes
+# them for names. A word that is not listed stays hidden, as it may be an unusual name.
+ORDINARY_WORDS = frozenset(
+    """
+    aadha aadhi aadmi aag aage aahe aaj aakar aala aam aankh aankhen aanu aap aapko aapo aasman aath
+    aavedan aayega aayegi abhi accha acche acchi account achaar achar achchha ache achhe achhi achi
+    adhikar adrak agar agla agle agli ahe aisa aise aisi akhbar aksar alarm allah aloo amar andar
+    ane angoor anguthi ankh apna apnar apne apni asman aspatal aurat auto avedan ayega ayindi baadal
+    baap baar baarish baat baatein baaten bacha bachat bachcha bachche bachchi bachcho bachchon
+    bache bachi bada badal bade badi bahan bahar bahas bahot bahu bahut baje balance bank bar baraat
+    barah barat barfi barish bas bat batein bayan bazaar bazar beda beech beemar bees behan behen
+    behes beku beta bete beti betiyan bhagwan bhai bhalo bhara bhari bharosa bhi bhugtan bijli bil
+    bilkul bill bimar bina biryani bohot bolo branch bukhar bura bure buri bus byaah byaaj byah byaj
+    cancel card chaar chahie chahiye chahta chahte chahti chai chakkar chalis chand chandan chandi
+    changa chappal char chashma chawal chay che cheeni cheppandi cheyyandi cheyyu chhaon chhat chhe
+    chhoot chhota chhote chhoti chhutti chini chitthi chot chota chote choti chuka chuke chuki
+    chutney chutti claim college crore customer cycle daal daam daant dada daftar dahi dam damaad
+    damad dant dard darwaza darwaze das dastavez davai davakhana dawa dawai dawakhana dayan de dedh
+    deewar dekar delivery dena der devar dhai dhaniya dhanyavaad dhanyavad dharam dharm dheema
+    dheere dhokha dhoop dhup di didi dijiye dikkat dil dimaag dimag din diya diye do dobara doodh
+    door doosra doosri dopahar dosa dost dosti dudh dukaan dukan dukhi dulha dulhan dupatta dur
+    dushman dusra dusri dya ek ektu ela enikku enna enti epdi eppadi error faida fayda file film fir
+    form gaadi gaana gaane gaanv gaav gadi gala galat gale gali gana ganda gande gane gaon garam
+    garmi gaya gaye gayi gehna gehne ghaav gham ghanta ghante ghar ghee ghutna ghutne girja goli
+    goliyan gurudwara gussa gya gyarah ha haan haath hafta hafte hai hain haldi halka halki halwa
+    ham hamara hamari hamein hamesha han hansi haspatal hath hatu hawa hazaar hazar heera hega hege
+    hi himmat hisaab hisab ho hobe hoga hogi hokar honge hoon hosh hota hote hoti hoyeche hua hue
+    hui hum humara humari humein hun iccha ide idhar idli ilaaj ilaj illa illai ille imtihan inhone
+    inka inke inki insaan insan irukku ise ishwar iska iske iski isliye isne issue itna itne itni
+    jaakar jaankari jaayega jaayenge jabki jahan jaisa jaise jaisi jakar jalakar jaldi jalebi jama
+    jameen janam jankari janm jarur jaruri jawaab jawab jayega jayegi jayenge jeera jeth jhagda
+    jhagde jhala jhooth jhuth ji jija jitna joiye joota joote jukaam jungle jute jyada ka kaafi
+    kaagaz kaam kaan kaay kab kabhi kaccha kachori kafi kagaz kahan kahani kahaniya kaisa kaise
+    kaisi kal kalam kam kamai kamar kameez kamra kamzori kan kanoon kapda kapde karan karm karvanu
+    karvu karwana karwane karwani karyalaya karz karza kasa kashi kaun kavali kavita kay ke keemat
+    kela kem khaana khaansi khabar khali khana khansi kharch kharcha khatta kheer khel khet khichdi
+    khidki khilona khilone khoon khub khud khuda khush khushi ki kiddan kijiye kijiyega kimat kinare
+    kiraaya kiraya kishte kisi kiska kiske kiski kisko kisne kist kitaab kitab kithe kitna kitne
+    kitni kitta kiya kiye ko kodi koi kon konjam korbo korte kripaya kripya kuch kuchh kudi kurta
+    kya kyon kyu kyuki kyun kyunki ladai laddu ladka ladke ladki ladkiyan ladoo lakh lamba lambe
+    lambi lassi le ledu lehsun lekar lekin lena li lijiye limit liya liye lo loan log login logo
+    logon maa maadbeku maadi maaf maafi madad mafi magar mahina mahine mai main makaan makan makhan
+    mandir mareez masala masjid mat mate maths matlab mausam mazaak mazak me meeku meetha meeting
+    mehenga mehmaan mehman mehnat mehnga mehnge mehngi mein mela mera mere meri message milakar
+    minute mirch mitha mithai mobile mohabbat mohalla mokli muft mujhe munda musibat na naa naach
+    naak naaku naam naashta nadi nafrat nahi nahin namak namaskar namaste namkeen nanad nashta nathi
+    nau naukri naya naye nayi ne neeche neend nei nikasi nimbu ningal nivedan niyam nuksaan nuksan
+    number office online order paanch paani paas pachas padhai padosan padosi pahaad pahad pahadon
+    pahije pahiya pair paisa paise pajama pakka pakora pan panch paneer pani panna pannu pannunga
+    pao paon papad par paratha parayu parcel pareshan pareshani pariksha parivar parso password pata
+    pati patni patr patra patta patte payment pe ped peeche peet peeth pehchan pehla pehli pending
+    peshab pet phir phone phool photo phul pichla pichle pichli poha policy pooja poora poori pota
+    poti pramaan praman pranam prarthna premium puja pulao purana purane purani puri pyaar pyaaz
+    pyar pyaz raaledu raat raha rahe rahi rail raita rasam raseed rasid rasoi rasta raste recharge
+    refund reha report request response retry rickshaw rishta rishte rishtedar romba roti roza rupay
+    rupaya rupaye rupee sa saaf saal saala saali saamne saans saas saat saath saavi sab sabhi sabji
+    sabka sabki sabko sabzi sach sachchi sadak safar sagai sahab sahayata saheb sahi sakta sakte
+    sakti sala samadhan samasya samay sambar samne samosa samundar sanga santra sanu sapna sapne sar
+    sardard sardi saree sari sarkar sarkari sasta saste sasti sasur sath sau sava sawaal sawal
+    school se seb seedha sehat server shaadi shaam shadi shahar shanti sharbat shayad shayari shehar
+    sheher shikayat shikayt shu shukriya si sir sirf sollu sollunga sona status subah suchna sugar
+    sui support suraj suvidha taaki taare taareekh tabiyat tabiyet tak taka taki tamatar tankha
+    tankhwah taraf tarah tare tareeka tareekh tarika tarikh teekha teen tees teesra tel tera tere
+    teri tez tha thana thand thanda thande thandi thayu the theek thi thoda thode thodi ticket tikat
+    timeout to toh tomar topi tu tuhanu tujhe tum tumhe tumhein turant tyauhar tyohaar tyohar udhaar
+    udhar ulta ulti umar umeed ummeed umra undi ungli unhe unhone unka unke unki upar update upvas
+    use uska uske uski usne utna vadhiya vaise vajah vandha varna venam vendum venum vetan video vo
+    vrat wahan waise wajah wala wale wali waqt warna wo woh yaad yaadein yaake yaani yahan yani
+    yatra ye yeh yojana zala zameen zaroor zaruri zukaam zyada
+    """.split()
+    + _VERB_STEMS
+    + [stem + ending for stem in _VERB_STEMS for ending in _VERB_ENDINGS]
+) - (NAMES | CAPITALIZED_NAMES)

@@ -11,11 +11,11 @@ Measured on 2026-12-25, Windows 11, AMD64 Family 25 Model 117 Stepping 2, Authen
 | PHONE | 10 | 0.909 | 1.000 | 0.952 | 1.000 | 1.000 |
 | UPI | 10 | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 |
 | EMAIL | 11 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| PERSON | 196 | 0.717 | 0.929 | 0.809 | 0.888 | 0.648 |
+| PERSON | 196 | 0.765 | 0.929 | 0.839 | 0.888 | 0.648 |
 
 Names count as found on any overlap; other types only when fully covered. *Fully hidden* is the share of labels with no letter or digit left, whatever type they were given. Stock Presidio has no UPI recognizer.
 
-Of 70 prompts with no PII, 37 had something redacted. The caller still gets the original text back.
+Of 70 prompts with no PII, 33 had something redacted. The caller still gets the original text back.
 
 ## Leaks
 
@@ -36,11 +36,11 @@ Replies not restored exactly: 0. Redis keys left: 0. Files written by Redis: 0.
 
 | | p50 | p95 | p99 |
 |---|---|---|---|
-| direct to mock | 1.8 | 2.8 | 3.6 |
-| through proxy | 8.6 | 11.0 | 11.9 |
-| added by proxy | 6.7 | 8.9 | 10.1 |
-| through proxy at concurrency 8 | 61.1 | 69.3 | 75.5 |
+| direct to mock | 1.8 | 3.0 | 4.2 |
+| through proxy | 7.8 | 11.3 | 12.3 |
+| added by proxy | 5.9 | 9.3 | 10.4 |
+| through proxy at concurrency 8 | 56.6 | 68.0 | 72.1 |
 
-660 requests each way, one at a time, then 8 at once: 129.5 requests per second.
+660 requests each way, one at a time, then 8 at once: 138.9 requests per second.
 
 Every miss and false alarm is listed in [benchmark.json](benchmark.json).

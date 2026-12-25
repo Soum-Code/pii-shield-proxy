@@ -133,9 +133,9 @@ Measured on 220 synthetic prompts, written by an AI agent that never saw the det
 | Phone | 10 | 0.909 | 1.000 | 0 |
 | UPI | 10 | 1.000 | 1.000 | 0 |
 | Email | 11 | 1.000 | 1.000 | 0 |
-| **Name** | 196 | **0.717** | **0.929** | **22** |
+| **Name** | 196 | **0.765** | **0.929** | **22** |
 
-- **Names:** stock Presidio finds 0.648 of them on the same prompts. Uncommon names and names in capitals are the weakest. About 3 in 10 name redactions are false alarms, and 37 of 70 prompts with no personal data had something redacted.
+- **Names:** stock Presidio finds 0.648 of them on the same prompts. Uncommon names and names in capitals are the weakest. About 1 in 4 name redactions are false alarms, and 33 of 70 prompts with no personal data had something redacted.
 - **Larger check of the other types:** two earlier sets, now used for tuning, also had no leaks. Aadhaar precision on the first was 0.849, below the 0.85 target, because 8 order numbers happened to pass the Aadhaar checksum.
 - **Added latency:** about 7 ms at the median and 9 ms at p95, for short prompts one at a time on a Ryzen 7 8840HS. With 8 requests at once, throughput is about 130 per second. Both vary with what else the machine is doing.
 - **Memory:** 500 to 750 MB for the proxy, 8 MB for Redis.

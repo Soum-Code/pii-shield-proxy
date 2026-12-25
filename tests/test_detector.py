@@ -1,5 +1,6 @@
 import pytest
 
+from pii_shield.names import CAPITALIZED_NAMES, NAMES, ORDINARY_WORDS
 from pii_shield.recognizers import NameListRecognizer
 
 # Synthetic numbers: 234123412346 and 987654321096 pass the Verhoeff check.
@@ -140,7 +141,30 @@ def test_finds_names_from_their_setting_or_sound(detector, text, name):
         "Refresh the page. Remainder is zero.",
         "id,file name,size\n4,quarterly summary,20",
         "मंदिर में खाना राज्य सरकार देती है",
+        "Kal subah jaldi uthna hai, alarm laga dena.",
+        "ab raat ko ek hi goli leni hai",
+        "She will miss school today",
     ],
 )
 def test_new_name_rules_ignore_ordinary_words(detector, text):
     assert found(detector, text, names=True) == []
+
+
+def test_hinglish_rule_keeps_names(detector):
+    text = "Zilpha Tenn ki shaadi hai, zilpha ko bola tha"
+    assert found(detector, text, names=True)[0] == ("PERSON", "Zilpha Tenn")
+    assert "shaadi" not in str(found(detector, text, names=True))
+    assert found(detector, "ezhilarasi ko phone karna hai", names=True) == [
+        ("PERSON", "ezhilarasi")
+    ]
+    assert found(detector, "my grandmother kuttiyamma keeps forgetting her tablets", names=True)
+
+
+def test_business_upi_handle(detector):
+    text = "Ravi ko bolo ravi-electricals@okbizaxis galat hai"
+    assert ("UPI", "ravi-electricals@okbizaxis") in found(detector, text)
+
+
+def test_ordinary_words_are_never_listed_names():
+    assert ORDINARY_WORDS.isdisjoint(NAMES | CAPITALIZED_NAMES)
+    assert {"shaadi", "raat", "likhna"} <= ORDINARY_WORDS
