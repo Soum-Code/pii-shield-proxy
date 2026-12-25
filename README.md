@@ -78,6 +78,16 @@ client = OpenAI(base_url="http://127.0.0.1:8000/v1")
 
 This has been tested with the OpenAI Python client against the mock, not yet against a real LLM. A real model may reword a placeholder, and a reworded one is not restored.
 
+To check a model, install the [development setup](#develop), set your key, and give the model's name. It sends 8 short requests with made-up data, and your provider may charge for them:
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new("", (Read-Host "API key" -AsSecureString)).Password
+```
+
+```powershell
+.venv\Scripts\python -m eval.real_llm_check MODEL
+```
+
 ## How it works
 
 ```mermaid
@@ -135,7 +145,7 @@ For general production use, look at [LiteLLM](https://github.com/BerriAI/litellm
 
 ## Settings
 
-Environment variables. Compose passes only the first one through; add others under `environment` in [docker-compose.yml](docker-compose.yml).
+Environment variables. Compose passes only the first one through; add others under `environment` in [docker-compose.yml](docker-compose.yml). If port 8000 is taken, set `PROXY_PORT` before starting Compose.
 
 | Variable | Default | Meaning |
 |---|---|---|

@@ -9,7 +9,7 @@ services:
       REDIS_URL: redis://redis:6379/0
     ports:
       # This machine only: the proxy does not authenticate callers.
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${PROXY_PORT:-8000}:8000"
     depends_on:
       redis: {condition: service_healthy}
       mock: {condition: service_healthy}
