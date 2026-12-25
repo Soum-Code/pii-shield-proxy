@@ -1,5 +1,7 @@
 # Specification
 
+**Status: complete.** Results against each target are under [Success metrics](#success-metrics).
+
 ## Problem
 
 Applications send customer text to third-party LLM APIs. That text often holds Aadhaar numbers, PANs, phone numbers, UPI IDs, emails and names the model does not need. India's Digital Personal Data Protection (DPDP) Act, 2023 expects personal data use to be limited to what the purpose needs.
@@ -14,7 +16,7 @@ PII-Shield Proxy sits between the application and an OpenAI-compatible API. It s
 |---|---|
 | `AADHAAR` | 12 digits starting 2-9 with a valid Verhoeff checksum. A number that fails the checksum is also redacted when Aadhaar wording is nearby, because a mistyped Aadhaar is still sensitive. |
 | `PAN` | 5 letters, 4 digits, 1 letter with a valid holder-type letter; any 4th letter when "PAN" is nearby. |
-| `PHONE` | Indian mobile numbers, with or without `+91`, `91`, `0`, spaces or hyphens. |
+| `PHONE` | Indian mobile numbers, with or without `+91`, `91`, `0`, spaces or hyphens. Unusual groupings count after `+91` or near phone wording. |
 | `UPI` | `name@handle` with a known UPI handle; unknown handles when payment wording is nearby. |
 | `EMAIL` | Standard addresses, including internal domains. |
 | `PERSON` | spaCy named entity recognition through Presidio, plus a list of Indian names (matched by sound, in Latin or Devanagari), common name endings, table and JSON fields that hold names, and cue phrases such as "my name is" and "mera naam". |
@@ -25,7 +27,7 @@ PII-Shield Proxy sits between the application and an OpenAI-compatible API. It s
 
 | Threat | Example | Control |
 |---|---|---|
-| Outbound leak, unscanned field | PAN in tool-call arguments, a dict key or a JSON integer | Every string, key and long integer in the body is scanned. Images, audio and files are rejected with 422. |
+| Outbound leak, unscanned field | PAN in tool-call arguments, a dict key or a JSON integer | Every string, key and long integer in the body is scanned. Names in keys are found only if the key has a space. Images, audio and files are rejected with 422. |
 | Outbound leak, failure path | Presidio or Redis is down | Fail closed: 503, nothing forwarded. |
 | Outbound leak, headers or query | Custom header with an email | Only allow-listed headers are forwarded; the query string never is. |
 | Log leak | Validation error echoes the input; access log records a query string | Errors carry a code and field location only. The access log is off. Telemetry holds counts and timings. |
@@ -40,15 +42,15 @@ PII-Shield Proxy sits between the application and an OpenAI-compatible API. It s
 
 Set before the first run on the first held-out set.
 
-| Metric | Target |
-|---|---|
-| Raw structured PII found in upstream payloads, logs or Redis after the request, in the leak tests | 0 |
-| Recall, each structured type, held-out set | at least 0.95 |
-| Precision, each structured type, held-out set | at least 0.85 |
-| `PERSON` recall (any overlap) | at least 0.70 |
-| Added latency, p95, short prompts, one at a time | at most 50 ms |
+| Metric | Target | Result |
+|---|---|---|
+| Raw structured PII found in upstream payloads, logs or Redis after the request, in the leak tests | 0 | 0 |
+| Recall, each structured type, held-out set | at least 0.95 | 1.000 |
+| Precision, each structured type, held-out set | at least 0.85 | 0.909 or better. **Missed on the first set:** Aadhaar 0.849 |
+| `PERSON` recall (any overlap) | at least 0.70 | 0.929 |
+| Added latency, p95, short prompts, one at a time | at most 50 ms | 9.3 ms |
 
-All three held-out sets were written by separate agents that did not see the detector. The first two were later used to tune name detection, so accuracy is now reported on the third. Actual results, including misses, are in [the benchmark](../eval/results/benchmark.md).
+All three held-out sets were written by separate agents that did not see the detector. The first two were later used to tune name detection, so accuracy is now reported on the third. Names had no leak target, and 22 of 145 prompts containing names leaked one. Full results, including misses, are in [the benchmark](../eval/results/benchmark.md).
 
 ## Folder tree
 
@@ -58,13 +60,13 @@ PII-Shield Proxy\
 │   ├── app.py           routes, failure handling
 │   ├── config.py        settings
 │   ├── detector.py      Presidio engine, overlap rules
-│   ├── names.py         Indian names, Hinglish stop words
+│   ├── names.py         Indian names, ordinary Hinglish words
 │   ├── recognizers.py   Indian recognizers
 │   ├── redactor.py      redact, restore, stream restore
 │   ├── telemetry.py     redacted JSON log
 │   └── vault.py         Redis TTL vault
 ├── mock_upstream\app.py offline stand-in for an LLM API
-├── eval\                test sets, benchmark, results
+├── eval\                test sets, benchmark, real LLM check, results
 ├── tests\
 ├── docs\
 ├── .github\workflows\ci.yml

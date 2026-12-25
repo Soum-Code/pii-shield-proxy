@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     redis_url: str = "redis://127.0.0.1:6379/0"
     vault_ttl_seconds: int = Field(default=120, gt=0)
     upstream_timeout_seconds: float = Field(default=60, gt=0)
-    # Detection takes about 10 s and 1 GB of memory for 100,000 characters.
+    # Detection can take about 5 s for 100,000 characters, and other requests wait.
     max_body_bytes: int = Field(default=100_000, gt=0)
     spacy_model: str = "en_core_web_lg"
 

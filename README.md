@@ -25,7 +25,7 @@ You get back   Priya Sharma, Aadhaar 2341 2341 2346, UPI priya@okaxis
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and PowerShell. The first build downloads about 1 GB.
 
 ```powershell
-gh repo clone Soum-Code/pii-shield-proxy
+git clone https://github.com/Soum-Code/pii-shield-proxy.git
 ```
 
 ```powershell
@@ -52,7 +52,7 @@ The mock LLM repeats what it was sent, so you get your own text back. Now see wh
 Invoke-RestMethod http://127.0.0.1:9000/captured
 ```
 
-Stop everything:
+It received `I am <PERSON_1>, PAN <PAN_1>`. Stop everything:
 
 ```powershell
 docker compose down
@@ -115,10 +115,10 @@ flowchart LR
 |---|---|
 | Aadhaar | Verhoeff checksum. Mistyped numbers are also caught when the text or field name mentions Aadhaar. |
 | PAN | Structure and holder-type letter |
-| Phone | Indian mobile formats, including `+91`, spaces, hyphens and brackets |
+| Phone | Indian mobile formats, including `+91`, spaces, hyphens and brackets; any grouping near phone wording |
 | UPI | Known bank and app handles; other handles near payment words |
 | Email | Standard and internal domains |
-| Name | [Presidio](https://github.com/microsoft/presidio) with spaCy, a list of Indian names matched by sound, table columns such as "patient", and cues such as "mera naam" |
+| Name | [Presidio](https://github.com/microsoft/presidio) with spaCy, a list of Indian names matched by sound, table columns and JSON fields such as "patient", and cues such as "mera naam" |
 
 Every string, field name and long number in a request is checked, including tool-call arguments. Escaped text, invisible characters and Devanagari digits are decoded first, so they cannot hide a number. When unsure, it redacts: a false alarm is undone in the reply, a leak cannot be.
 
@@ -159,7 +159,7 @@ For general production use, look at [LiteLLM](https://github.com/BerriAI/litellm
 
 ## Settings
 
-Environment variables. Compose passes only the first one through; add others under `environment` in [docker-compose.yml](docker-compose.yml). If port 8000 is taken, set `PROXY_PORT` before starting Compose.
+Environment variables. Compose passes only the first one through; add others under `environment` in [docker-compose.yml](docker-compose.yml). If port 8000 is taken, set `PROXY_PORT` before starting Compose, and use that port in the addresses above.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -198,7 +198,7 @@ CI runs the linter, type checks, tests and this benchmark on every push.
 |---|---|
 | `pii_shield/` | The proxy |
 | `mock_upstream/` | The offline mock LLM |
-| `eval/` | Test sets, benchmark and results |
+| `eval/` | Test sets, benchmark, real LLM check and results |
 | `tests/` | Unit, streaming and leak tests |
 | `docs/` | Specification, threat model and architecture |
 
