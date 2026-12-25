@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-shield-proxy"
+version = "0.1.0"
+description = "Reverse proxy that keeps Indian PII out of LLM API requests and logs"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "presidio-analyzer",
+    "pydantic-settings",
+    "redis",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = ["fakeredis", "mypy", "pytest", "pytest-asyncio", "ruff"]
+
+[tool.setuptools]
+packages = ["pii_shield", "mock_upstream"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "S"]
+ignore = ["SIM905"]  # A split string is easier to read than a long list.
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"eval/*" = ["S101", "S311"]
+"eval/build_heldout*.py" = ["E501"]
+
+[tool.mypy]
+strict = true
+packages = ["pii_shield", "mock_upstream"]
+
+[[tool.mypy.overrides]]
+module = ["presidio_analyzer.*"]
+ignore_missing_imports = true

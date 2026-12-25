@@ -1,0 +1,62 @@
+name: pii-shield
+
+services:
+  proxy:
+    build: .
+    image: pii-shield-proxy
+    environment:
+      UPSTREAM_BASE_URL: ${UPSTREAM_BASE_URL:-http://mock:9000}
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      # This machine only: the proxy does not authenticate callers.
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      redis: {condition: service_healthy}
+      mock: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  redis:
+    image: redis:7-alpine
+    # The vault must never reach disk or a log: no snapshots, no append-only
+    # file, no slow log, no crash log. A full vault rejects writes, so the proxy
+    # fails closed.
+    command: >
+      redis-server --save "" --appendonly no --slowlog-log-slower-than -1
+      --crash-log-enabled no --maxmemory 256mb --maxmemory-policy noeviction
+    read_only: true
+    tmpfs: [/data]
+    cap_drop: [ALL]
+    user: redis
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  mock:
+    image: pii-shield-proxy
+    build: .
+    command: ["uvicorn", "mock_upstream.app:app", "--host", "0.0.0.0", "--port", "9000", "--no-access-log"]
+    ports:
+      - "127.0.0.1:9000:9000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:9000/healthz', timeout=3)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

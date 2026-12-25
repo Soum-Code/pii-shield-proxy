@@ -1,0 +1,891 @@
+{
+  "date": "2026-12-25",
+  "machine": "Windows 11, AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "rows": 220,
+  "detection": {
+    "types": {
+      "AADHAAR": {
+        "labels": 13,
+        "found": 13,
+        "covered": 13,
+        "predicted": 13,
+        "correct": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "PAN": {
+        "labels": 14,
+        "found": 14,
+        "covered": 14,
+        "predicted": 14,
+        "correct": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "PHONE": {
+        "labels": 15,
+        "found": 15,
+        "covered": 15,
+        "predicted": 15,
+        "correct": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "UPI": {
+        "labels": 13,
+        "found": 13,
+        "covered": 13,
+        "predicted": 13,
+        "correct": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "EMAIL": {
+        "labels": 14,
+        "found": 14,
+        "covered": 14,
+        "predicted": 14,
+        "correct": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "PERSON": {
+        "labels": 182,
+        "found": 169,
+        "covered": 158,
+        "predicted": 241,
+        "correct": 169,
+        "precision": 0.701,
+        "recall": 0.929,
+        "f1": 0.799,
+        "fully_hidden": 0.868
+      }
+    },
+    "negative_rows": 62,
+    "negative_rows_flagged": 23,
+    "misses": [
+      {
+        "id": "k003",
+        "type": "PERSON",
+        "value": "अब्दुल करीम"
+      },
+      {
+        "id": "k006",
+        "type": "PERSON",
+        "value": "स्नेहल पाटील"
+      },
+      {
+        "id": "k026",
+        "type": "PERSON",
+        "value": "Kharkongor"
+      },
+      {
+        "id": "k034",
+        "type": "PERSON",
+        "value": "meghna das"
+      },
+      {
+        "id": "k057",
+        "type": "PERSON",
+        "value": "Phoolwati"
+      },
+      {
+        "id": "k095",
+        "type": "PERSON",
+        "value": "anvi"
+      },
+      {
+        "id": "k108",
+        "type": "PERSON",
+        "value": "lobsang"
+      },
+      {
+        "id": "k125",
+        "type": "PERSON",
+        "value": "Juhi"
+      },
+      {
+        "id": "k132",
+        "type": "PERSON",
+        "value": "joel"
+      },
+      {
+        "id": "k166",
+        "type": "PERSON",
+        "value": "Jaskaran"
+      },
+      {
+        "id": "k179",
+        "type": "PERSON",
+        "value": "अंजू"
+      },
+      {
+        "id": "k200",
+        "type": "PERSON",
+        "value": "KAMLA"
+      },
+      {
+        "id": "k220",
+        "type": "PERSON",
+        "value": "Bhola Nath"
+      }
+    ],
+    "false_alarms": [
+      {
+        "id": "k012",
+        "type": "PERSON",
+        "value": "Ente",
+        "tags": []
+      },
+      {
+        "id": "k023",
+        "type": "PERSON",
+        "value": "school",
+        "tags": []
+      },
+      {
+        "id": "k025",
+        "type": "PERSON",
+        "value": "jama",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k035",
+        "type": "PERSON",
+        "value": "chandan",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k040",
+        "type": "PERSON",
+        "value": "deepak",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k040",
+        "type": "PERSON",
+        "value": "aarti",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k040",
+        "type": "PERSON",
+        "value": "prasad",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k047",
+        "type": "PERSON",
+        "value": "limit",
+        "tags": [
+          "structured_text"
+        ]
+      },
+      {
+        "id": "k048",
+        "type": "PERSON",
+        "value": "ज्योति",
+        "tags": [
+          "devanagari",
+          "negative"
+        ]
+      },
+      {
+        "id": "k054",
+        "type": "PERSON",
+        "value": "raat",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k054",
+        "type": "PERSON",
+        "value": "ek",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k054",
+        "type": "PERSON",
+        "value": "goli",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k057",
+        "type": "PERSON",
+        "value": "karwana",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k061",
+        "type": "PERSON",
+        "value": "Meenakshi",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k062",
+        "type": "PERSON",
+        "value": "akka kitta",
+        "tags": [
+          "single_name"
+        ]
+      },
+      {
+        "id": "k064",
+        "type": "PERSON",
+        "value": "Amar",
+        "tags": []
+      },
+      {
+        "id": "k064",
+        "type": "PERSON",
+        "value": "amar",
+        "tags": []
+      },
+      {
+        "id": "k064",
+        "type": "PERSON",
+        "value": "ta cancel korte chai",
+        "tags": []
+      },
+      {
+        "id": "k064",
+        "type": "PERSON",
+        "value": "Taka",
+        "tags": []
+      },
+      {
+        "id": "k072",
+        "type": "PERSON",
+        "value": "Sagar Mala",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k072",
+        "type": "PERSON",
+        "value": "Bharat Mala",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k074",
+        "type": "PERSON",
+        "value": "Tumhari",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k074",
+        "type": "PERSON",
+        "value": "rakhi",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k080",
+        "type": "PERSON",
+        "value": "Kaveri",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k092",
+        "type": "PERSON",
+        "value": "Ekadashi",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k093",
+        "type": "PERSON",
+        "value": "Bajaj",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k095",
+        "type": "PERSON",
+        "value": "maths",
+        "tags": [
+          "lowercase_name",
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k095",
+        "type": "PERSON",
+        "value": "darr lagta",
+        "tags": [
+          "lowercase_name",
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k095",
+        "type": "PERSON",
+        "value": "tarika",
+        "tags": [
+          "lowercase_name",
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k099",
+        "type": "PERSON",
+        "value": "सुहावना",
+        "tags": [
+          "devanagari",
+          "negative"
+        ]
+      },
+      {
+        "id": "k101",
+        "type": "PERSON",
+        "value": "Email",
+        "tags": [
+          "structured_text"
+        ]
+      },
+      {
+        "id": "k106",
+        "type": "PERSON",
+        "value": "shaadi",
+        "tags": [
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k106",
+        "type": "PERSON",
+        "value": "sa",
+        "tags": [
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k112",
+        "type": "PERSON",
+        "value": "chaar",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k112",
+        "type": "PERSON",
+        "value": "jayenge",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k120",
+        "type": "PERSON",
+        "value": "ne",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k120",
+        "type": "PERSON",
+        "value": "di",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k124",
+        "type": "PERSON",
+        "value": "Sharbat",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k124",
+        "type": "PERSON",
+        "value": "jalebi",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k130",
+        "type": "PERSON",
+        "value": "Shatabdi",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k133",
+        "type": "PERSON",
+        "value": "behes",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k136",
+        "type": "PERSON",
+        "value": "Chaitra",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k138",
+        "type": "PERSON",
+        "value": "Prem",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k138",
+        "type": "PERSON",
+        "value": "dharm",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k139",
+        "type": "PERSON",
+        "value": "joiye chhe",
+        "tags": []
+      },
+      {
+        "id": "k142",
+        "type": "PERSON",
+        "value": "uthna",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k142",
+        "type": "PERSON",
+        "value": "alarm",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k143",
+        "type": "PERSON",
+        "value": "kajal",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k143",
+        "type": "PERSON",
+        "value": "kiya",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k145",
+        "type": "PERSON",
+        "value": "Jamia Millia",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k150",
+        "type": "PERSON",
+        "value": "Sapna",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k150",
+        "type": "PERSON",
+        "value": "pahadon",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k150",
+        "type": "PERSON",
+        "value": "ek chhota sa",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k152",
+        "type": "PERSON",
+        "value": "Aakash",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k157",
+        "type": "PERSON",
+        "value": "Surya",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k157",
+        "type": "PERSON",
+        "value": "namaskar",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k157",
+        "type": "PERSON",
+        "value": "dard",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k164",
+        "type": "PERSON",
+        "value": "Bua",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k164",
+        "type": "PERSON",
+        "value": "Mausaji",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k166",
+        "type": "PERSON",
+        "value": "Sada munda",
+        "tags": [
+          "single_name"
+        ]
+      },
+      {
+        "id": "k166",
+        "type": "PERSON",
+        "value": "ja reha",
+        "tags": [
+          "single_name"
+        ]
+      },
+      {
+        "id": "k168",
+        "type": "PERSON",
+        "value": "inka raaledu",
+        "tags": [
+          "single_name"
+        ]
+      },
+      {
+        "id": "k169",
+        "type": "PERSON",
+        "value": "Kottayam",
+        "tags": [
+          "structured_text"
+        ]
+      },
+      {
+        "id": "k175",
+        "type": "PERSON",
+        "value": "Krishna",
+        "tags": [
+          "negative"
+        ]
+      },
+      {
+        "id": "k177",
+        "type": "PERSON",
+        "value": "NOC",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k185",
+        "type": "PERSON",
+        "value": "Asha",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k185",
+        "type": "PERSON",
+        "value": "kushal mangal honge",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k192",
+        "type": "PERSON",
+        "value": "naye",
+        "tags": [
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k210",
+        "type": "PERSON",
+        "value": "Nanna",
+        "tags": [
+          "single_name"
+        ]
+      },
+      {
+        "id": "k214",
+        "type": "PERSON",
+        "value": "Vikas",
+        "tags": [
+          "hinglish",
+          "negative"
+        ]
+      },
+      {
+        "id": "k215",
+        "type": "PERSON",
+        "value": "baje",
+        "tags": [
+          "single_name",
+          "hinglish"
+        ]
+      },
+      {
+        "id": "k219",
+        "type": "PERSON",
+        "value": "recharge",
+        "tags": [
+          "lowercase_name",
+          "hinglish"
+        ]
+      }
+    ]
+  },
+  "presidio_baseline": {
+    "types": {
+      "AADHAAR": {
+        "labels": 13,
+        "found": 13,
+        "covered": 13,
+        "predicted": 13,
+        "correct": 13,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "PAN": {
+        "labels": 14,
+        "found": 14,
+        "covered": 14,
+        "predicted": 14,
+        "correct": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "PHONE": {
+        "labels": 15,
+        "found": 15,
+        "covered": 15,
+        "predicted": 18,
+        "correct": 15,
+        "precision": 0.833,
+        "recall": 1.0,
+        "f1": 0.909,
+        "fully_hidden": 1.0
+      },
+      "UPI": {
+        "labels": 13,
+        "found": 0,
+        "covered": 0,
+        "predicted": 0,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fully_hidden": 0.0
+      },
+      "EMAIL": {
+        "labels": 14,
+        "found": 14,
+        "covered": 14,
+        "predicted": 14,
+        "correct": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fully_hidden": 1.0
+      },
+      "PERSON": {
+        "labels": 182,
+        "found": 129,
+        "covered": 127,
+        "predicted": 201,
+        "correct": 128,
+        "precision": 0.637,
+        "recall": 0.709,
+        "f1": 0.671,
+        "fully_hidden": 0.698
+      }
+    },
+    "negative_rows": 62,
+    "negative_rows_flagged": 21
+  },
+  "traffic": {
+    "replies_not_restored": [],
+    "upstream_leaks": {
+      "AADHAAR": [],
+      "PAN": [],
+      "PHONE": [],
+      "UPI": [],
+      "EMAIL": [],
+      "PERSON": [
+        "h052",
+        "h178",
+        "h187",
+        "h202",
+        "k003",
+        "k006",
+        "k026",
+        "k034",
+        "k037",
+        "k057",
+        "k075",
+        "k095",
+        "k107",
+        "k108",
+        "k116",
+        "k125",
+        "k132",
+        "k139",
+        "k151",
+        "k153",
+        "k166",
+        "k179",
+        "k187",
+        "k198",
+        "k200",
+        "k220"
+      ]
+    },
+    "log_leaks": {
+      "AADHAAR": [],
+      "PAN": [],
+      "PHONE": [],
+      "UPI": [],
+      "EMAIL": [],
+      "PERSON": []
+    },
+    "redis_keys_left": 0,
+    "redis_files": [],
+    "latency_ms": {
+      "requests": 440,
+      "direct_to_mock": {
+        "p50": 3.6,
+        "p95": 7.1,
+        "p99": 13.2
+      },
+      "through_proxy": {
+        "p50": 25.5,
+        "p95": 41.1,
+        "p99": 59.4
+      },
+      "added_by_proxy": {
+        "p50": 21.4,
+        "p95": 35.8,
+        "p99": 49.1
+      },
+      "through_proxy_at_concurrency_8": {
+        "p50": 191.7,
+        "p95": 262.0,
+        "p99": 330.9
+      },
+      "requests_per_second_at_that_concurrency": 40.3
+    }
+  }
+}

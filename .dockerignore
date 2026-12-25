@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!pii_shield
+!mock_upstream
+**/__pycache__

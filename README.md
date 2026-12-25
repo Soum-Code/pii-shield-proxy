@@ -1,0 +1,179 @@
+# PII-Shield Proxy
+
+[![CI](https://github.com/Soum-Code/pii-shield-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/Soum-Code/pii-shield-proxy/actions/workflows/ci.yml)
+
+A reverse proxy that keeps Indian personal data out of LLM API calls. It swaps Aadhaar, PAN, phone numbers, UPI IDs, emails and names for placeholders before a request leaves, then puts the originals back in the reply.
+
+```text
+You send       Priya Sharma, Aadhaar 2341 2341 2346, UPI priya@okaxis
+The LLM sees   <PERSON_1>, Aadhaar <AADHAAR_1>, UPI <UPI_1>
+You get back   Priya Sharma, Aadhaar 2341 2341 2346, UPI priya@okaxis
+```
+
+- **No client changes beyond the address.** It speaks the OpenAI chat completions API, including streaming and tool calls.
+- **Fails closed.** If detection or Redis fails, nothing is forwarded.
+- **Nothing raw is kept.** Logs hold only counts and timings. The placeholder map lives in Redis memory, never on disk, and is deleted when the reply arrives.
+- **Runs offline.** A mock LLM is included, so you need no API key.
+
+> [!WARNING]
+> Names still leak: 22 of 146 test prompts containing names sent all or part of one to the LLM. No other type leaked in testing. See [Results](#results).
+
+## Quick start
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and PowerShell. The first build downloads about 1 GB.
+
+```powershell
+gh repo clone Soum-Code/pii-shield-proxy
+```
+
+```powershell
+cd pii-shield-proxy
+```
+
+```powershell
+docker compose up --build -d --wait
+```
+
+Send a message:
+
+```powershell
+$body = @{ model = "mock"; messages = @(@{ role = "user"; content = "I am Priya Sharma, PAN ABCPE1234F" }) } | ConvertTo-Json -Depth 5
+```
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:8000/v1/chat/completions -Method Post -ContentType application/json -Body $body).choices[0].message.content
+```
+
+The mock LLM repeats what it was sent, so you get your own text back. Now see what it really received:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:9000/captured
+```
+
+Stop everything:
+
+```powershell
+docker compose down
+```
+
+## Use it with a real LLM
+
+Set the address of any OpenAI-compatible API, without `/v1`, and restart:
+
+```powershell
+$env:UPSTREAM_BASE_URL = "https://api.openai.com"
+```
+
+```powershell
+docker compose up -d --wait
+```
+
+Then point your client at the proxy. Your API key is passed on and never logged.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8000/v1")
+```
+
+This has been tested with the OpenAI Python client against the mock, not yet against a real LLM. A real model may reword a placeholder, and a reworded one is not restored.
+
+## How it works
+
+```mermaid
+flowchart LR
+    C[Your app] -->|original text| P[PII-Shield Proxy]
+    P -->|placeholders only| U[LLM API]
+    U -->|reply with placeholders| P
+    P -->|originals restored| C
+    P <-->|short-lived map| R[(Redis, memory only)]
+```
+
+| Type | How it is found |
+|---|---|
+| Aadhaar | Verhoeff checksum. Mistyped numbers are also caught when the text or field name mentions Aadhaar. |
+| PAN | Structure and holder-type letter |
+| Phone | Indian mobile formats, including `+91`, spaces, hyphens and brackets |
+| UPI | Known bank and app handles; other handles near payment words |
+| Email | Standard and internal domains |
+| Name | [Presidio](https://github.com/microsoft/presidio) with spaCy, a list of Indian names, and cues such as "mera naam" |
+
+Every string, field name and long number in a request is checked, including tool-call arguments. Escaped text, invisible characters and Devanagari digits are decoded first, so they cannot hide a number. When unsure, it redacts: a false alarm is undone in the reply, a leak cannot be.
+
+More detail: [architecture](docs/ARCHITECTURE.md), [specification and threat model](docs/SPEC.md).
+
+## Results
+
+Measured on 220 synthetic prompts, written by an AI agent that never saw the detector. They were never used to tune it.
+
+| Type | Labels | Precision | Recall | Prompts that leaked all or part of a value |
+|---|---|---|---|---|
+| Aadhaar | 13 | 1.000 | 1.000 | 0 |
+| PAN | 14 | 1.000 | 1.000 | 0 |
+| Phone | 15 | 1.000 | 1.000 | 0 |
+| UPI | 13 | 1.000 | 1.000 | 0 |
+| Email | 14 | 1.000 | 1.000 | 0 |
+| **Name** | 182 | **0.701** | **0.929** | **22** |
+
+- **Names:** stock Presidio finds 0.709 of them on the same prompts. Lowercase and Devanagari names are the weakest. About 3 in 10 name redactions are false alarms.
+- **Larger check of the other types:** an earlier set with 220 more labels also had no leaks. Aadhaar precision there was 0.849, below the 0.85 target, because 8 order numbers happened to pass the Aadhaar checksum.
+- **Added latency:** 21 ms at the median and 36 ms at p95, for short prompts one at a time on a Ryzen 7 8840HS. With 8 requests at once, throughput is about 40 per second.
+- **Memory:** 500 to 750 MB for the proxy, 8 MB for Redis.
+
+Synthetic text is easier than real text, so expect lower scores in practice. See the [full benchmark](eval/results/benchmark.md), and [every miss and false alarm](eval/results/benchmark.json).
+
+## Limits
+
+- It supports data minimisation under India's DPDP Act. **It does not make you compliant**, and reversible placeholders are not anonymisation.
+- It does not authenticate callers. Compose exposes it to your machine only; keep it on a trusted network.
+- Images, audio and files cannot be checked, so those requests are rejected.
+- Requests over 100 KB are rejected by default. A 100 KB request takes about 9 seconds to check.
+- Disguised PII ("ravi at example dot com") and names in Indian scripts other than Devanagari are not found.
+- A phone or Aadhaar number sent as a JSON number comes back as text.
+
+For general production use, look at [LiteLLM](https://github.com/BerriAI/litellm) first: it also offers reversible masking through Presidio. This project adds UPI detection, mistyped Aadhaar numbers, better recall on Indian names than stock Presidio, and a leak test you can run yourself.
+
+## Settings
+
+Environment variables. Compose passes only the first one through; add others under `environment` in [docker-compose.yml](docker-compose.yml).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `UPSTREAM_BASE_URL` | `http://127.0.0.1:9000` | LLM API address, without `/v1`. In Compose, the mock. |
+| `REDIS_URL` | `redis://127.0.0.1:6379/0` | Where the placeholder map is held |
+| `VAULT_TTL_SECONDS` | `120` | Longest a map can live. Must exceed the upstream timeout. |
+| `UPSTREAM_TIMEOUT_SECONDS` | `60` | How long to wait for the LLM |
+| `MAX_BODY_BYTES` | `100000` | Largest request accepted |
+| `SPACY_MODEL` | `en_core_web_lg` | Language model for names |
+
+## Develop
+
+Python 3.12 or 3.13:
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+```
+
+```powershell
+.venv\Scripts\python -m pytest -q
+```
+
+With the Compose stack running, repeat the benchmark. It fails if any type other than names leaks, or if any raw value reaches a log:
+
+```powershell
+.venv\Scripts\python -m eval.benchmark
+```
+
+CI runs the linter, type checks, tests and this benchmark on every push.
+
+| Folder | Contents |
+|---|---|
+| `pii_shield/` | The proxy |
+| `mock_upstream/` | The offline mock LLM |
+| `eval/` | Test sets, benchmark and results |
+| `tests/` | Unit, streaming and leak tests |
+| `docs/` | Specification, threat model and architecture |

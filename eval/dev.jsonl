@@ -1,0 +1,40 @@
+{"id": "d001", "text": "Draft a reply to Suresh Pillai about his delayed refund.", "entities": [{"type": "PERSON", "value": "Suresh Pillai"}], "tags": []}
+{"id": "d002", "text": "Ask Priyanka to call Venkatesh before 5pm.", "entities": [{"type": "PERSON", "value": "Priyanka"}, {"type": "PERSON", "value": "Venkatesh"}], "tags": []}
+{"id": "d003", "text": "hi, i am deepak from pune, my card is blocked", "entities": [{"type": "PERSON", "value": "deepak"}], "tags": []}
+{"id": "d004", "text": "mera naam rohit sharma hai aur mera refund nahi aaya", "entities": [{"type": "PERSON", "value": "rohit sharma"}], "tags": []}
+{"id": "d005", "text": "Patient Name: Fatima Begum, Age: 54", "entities": [{"type": "PERSON", "value": "Fatima Begum"}], "tags": []}
+{"id": "d006", "text": "Dear Mr. Harpreet Singh, your loan is approved.", "entities": [{"type": "PERSON", "value": "Harpreet Singh"}], "tags": []}
+{"id": "d007", "text": "anjali ko bolo report bhej de", "entities": [{"type": "PERSON", "value": "anjali"}], "tags": []}
+{"id": "d008", "text": "Smt. Lakshmi Narayanan signed the form.", "entities": [{"type": "PERSON", "value": "Lakshmi Narayanan"}], "tags": []}
+{"id": "d009", "text": "The complaint was filed by S. Raghavan on Monday.", "entities": [{"type": "PERSON", "value": "S. Raghavan"}], "tags": []}
+{"id": "d010", "text": "{\"customer_name\": \"Mohd Irfan\", \"phone\": \"9812345670\"}", "entities": [{"type": "PERSON", "value": "Mohd Irfan"}, {"type": "PHONE", "value": "9812345670"}], "tags": []}
+{"id": "d011", "text": "id,name,phone\n1,Kavya Reddy,9845012345\n2,Joseph Mathew,9447012345", "entities": [{"type": "PERSON", "value": "Kavya Reddy"}, {"type": "PHONE", "value": "9845012345"}, {"type": "PERSON", "value": "Joseph Mathew"}, {"type": "PHONE", "value": "9447012345"}], "tags": []}
+{"id": "d012", "text": "Agent: Hello\nCustomer: Hi, this is Tenzin Dorjee calling", "entities": [{"type": "PERSON", "value": "Tenzin Dorjee"}], "tags": []}
+{"id": "d013", "text": "Rakesh ji ne payment kar diya hai", "entities": [{"type": "PERSON", "value": "Rakesh"}], "tags": []}
+{"id": "d014", "text": "Meeting with Ananya Chatterjee and Rituparna Das at noon.", "entities": [{"type": "PERSON", "value": "Ananya Chatterjee"}, {"type": "PERSON", "value": "Rituparna Das"}], "tags": []}
+{"id": "d015", "text": "Thanks,\nGurpreet Kaur\nHR Team", "entities": [{"type": "PERSON", "value": "Gurpreet Kaur"}], "tags": []}
+{"id": "d016", "text": "Nominee: Savitri Devi, Relation: Mother", "entities": [{"type": "PERSON", "value": "Savitri Devi"}], "tags": []}
+{"id": "d017", "text": "Employee Imran Qureshi has resigned.", "entities": [{"type": "PERSON", "value": "Imran Qureshi"}], "tags": []}
+{"id": "d018", "text": "Why did Karthik not get the OTP?", "entities": [{"type": "PERSON", "value": "Karthik"}], "tags": []}
+{"id": "d019", "text": "Regards, Meenakshi Sundaram", "entities": [{"type": "PERSON", "value": "Meenakshi Sundaram"}], "tags": []}
+{"id": "d020", "text": "मेरा नाम अनिल कुमार है", "entities": [{"type": "PERSON", "value": "अनिल कुमार"}], "tags": []}
+{"id": "d021", "text": "Forward this to Zoramthanga in the Aizawl office.", "entities": [{"type": "PERSON", "value": "Zoramthanga"}], "tags": []}
+{"id": "d022", "text": "Refund pay to sunil.k@okhdfcbank please", "entities": [{"type": "UPI", "value": "sunil.k@okhdfcbank"}], "tags": []}
+{"id": "d023", "text": "Reach me at +91 90000 12345 or asha.p@example.com", "entities": [{"type": "PHONE", "value": "+91 90000 12345"}, {"type": "EMAIL", "value": "asha.p@example.com"}], "tags": []}
+{"id": "d024", "text": "Company PAN AAACR1234K for invoice", "entities": [{"type": "PAN", "value": "AAACR1234K"}], "tags": []}
+{"id": "d025", "text": "Aadhaar no 2341 2341 2346, verify", "entities": [{"type": "AADHAAR", "value": "2341 2341 2346"}], "tags": []}
+{"id": "d026", "text": "Summarise the quarterly report for Tata Motors.", "entities": [], "tags": []}
+{"id": "d027", "text": "What is the weather in Chennai and Kochi today?", "entities": [], "tags": []}
+{"id": "d028", "text": "Write a Python function named get_user that returns JSON.", "entities": [], "tags": []}
+{"id": "d029", "text": "Translate 'Good morning' to Hindi and Tamil.", "entities": [], "tags": []}
+{"id": "d030", "text": "SELECT name, city FROM customers WHERE id = 42;", "entities": [], "tags": []}
+{"id": "d031", "text": "Order 100200300400 left the Bhiwandi warehouse.", "entities": [], "tags": []}
+{"id": "d032", "text": "Explain GST rates for Swiggy and Zomato orders.", "entities": [], "tags": []}
+{"id": "d033", "text": "The file name is report.csv and the type is text.", "entities": [], "tags": []}
+{"id": "d034", "text": "Kya aap mujhe Diwali offer bata sakte hain?", "entities": [], "tags": []}
+{"id": "d035", "text": "Fix this: TypeError: undefined is not a function at line 12", "entities": [], "tags": []}
+{"id": "d036", "text": "Write a poem about the Ganga river.", "entities": [], "tags": []}
+{"id": "d037", "text": "Compare Flipkart and Amazon delivery times in Hyderabad.", "entities": [], "tags": []}
+{"id": "d038", "text": "Thank you. Please confirm by Friday.", "entities": [], "tags": []}
+{"id": "d039", "text": "Namaste, mujhe apna balance check karna hai", "entities": [], "tags": []}
+{"id": "d040", "text": "docker run -p 8000:8000 image:latest", "entities": [], "tags": []}
