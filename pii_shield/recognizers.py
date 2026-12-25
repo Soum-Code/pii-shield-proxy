@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from collections.abc import Iterator
+from itertools import accumulate
 
 from presidio_analyzer import EntityRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpArtifacts
@@ -168,8 +169,16 @@ class IndianPhoneRecognizer(IdRecognizer):
             r"[6-9](?:[ \-]\d){9}",
         ]
     )
+    # Any grouping: used only after "+91" or next to phone wording.
+    _any_grouping = r"[6-9](?:[ \-]?\d){9}"
     strong = re.compile(
-        rf"(?<!\d)(?=((?:\(?(?:\+|00)?91{_GAP}(?:0{_GAP})?|\(?0{_GAP})?(?:{_number}))(?!\d))"
+        rf"(?<!\d)(?=((?:\(?(?:\+|00)?91{_GAP}(?:0{_GAP})?|\(?0{_GAP})?(?:{_number})"
+        rf"|\+91[ \-]?{_any_grouping})(?!\d))"
+    )
+    weak = re.compile(rf"(?<!\d)(?=({_any_grouping})(?!\d))")
+    cue = re.compile(
+        r"(?<![a-z])(?:tele)?(?:phone|mob(?:ile)?|call|whatsapp|contact)|फोन|फ़ोन|मोबाइल",
+        re.IGNORECASE,
     )
 
 
@@ -189,8 +198,8 @@ UPI_HANDLES = (
 
 class UpiRecognizer(IdRecognizer):
     entity = "UPI"
-    # Not followed by ".word", which would make it an email address.
-    _end = r"(?![^\W_]|[.\-_]\w)"
+    # An email such as a@icici.com also matches up to "icici", but the longer match wins.
+    _end = r"(?![^\W_])"
     strong = re.compile(rf"([\w.\-]{{2,256}}@(?:{'|'.join(UPI_HANDLES)})){_end}", re.IGNORECASE)
     weak = re.compile(rf"([\w.\-]{{2,256}}@[A-Za-z][A-Za-z0-9]{{1,30}}){_end}")
     cue = re.compile(
@@ -275,7 +284,10 @@ class NameCueRecognizer(EntityRecognizer):
             r"(?:श्री|श्रीमती|सुश्री|डॉ\.?|पुत्र|पुत्री|पत्नी|भवदीय,?|प्रार्थी|खाताधारक:?|नाव)\s+"
             rf"({_DEVANAGARI}(?:[ ]{_DEVANAGARI})?)"
         ),
-        re.compile(rf"({_DEVANAGARI})[ ](?:जी|दीदी|भैया|भाई|साहब|आंटी|अंकल|मैडम|सर)(?!{_DEVANAGARI})"),
+        re.compile(
+            rf"(?<![\u0900-\u097f])({_DEVANAGARI})[ ]"
+            rf"(?:जी|दीदी|भैया|भाई|साहब|आंटी|अंकल|मैडम|सर)(?!{_DEVANAGARI})"
+        ),
         re.compile(r"मैं[ ]+([\u0900-\u097f]+(?:[ ][\u0900-\u097f]+)?)[ ]+(?:बोल|हूँ|हूं)"),
         re.compile(r"(?:मेरा नाम|नाम)[ :]+([\u0900-\u097f]+(?:[ ](?!है|हूँ|और)[\u0900-\u097f]+)?)"),
     )
@@ -329,11 +341,12 @@ def _name_cells(text: str) -> Iterator[tuple[int, int]]:
             if width < 2 or max(map(len, headings)) > 30:
                 columns = []
         else:
+            starts = list(accumulate((len(cell) + 1 for cell in cells), initial=offset))
             for index in columns:
                 cell = cells[index]
                 value = cell.strip(" \"'")
                 if len(value) > 1 and len(value) <= 60 and re.fullmatch(r"[^\d@:/\\=]+", value):
-                    start = offset + sum(len(c) + 1 for c in cells[:index]) + cell.index(value)
+                    start = starts[index] + cell.index(value)
                     yield start, start + len(value)
         offset += len(line)
 

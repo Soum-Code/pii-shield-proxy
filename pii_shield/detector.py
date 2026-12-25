@@ -3,8 +3,8 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from presidio_analyzer import AnalyzerEngine, RecognizerRegistry
-from presidio_analyzer.nlp_engine import NerModelConfiguration, SpacyNlpEngine
+from presidio_analyzer import EntityRecognizer
+from presidio_analyzer.nlp_engine import NerModelConfiguration, NlpArtifacts, SpacyNlpEngine
 from presidio_analyzer.predefined_recognizers import SpacyRecognizer
 
 from pii_shield.names import NOT_NAMES
@@ -80,52 +80,68 @@ class Detector:
     def __init__(self, spacy_model: str) -> None:
         # Presidio logs a warning for each entity it has no mapping for.
         logging.getLogger("presidio-analyzer").setLevel(logging.ERROR)
-        nlp_engine = SpacyNlpEngine(
+        self._nlp = SpacyNlpEngine(
             models=[{"lang_code": "en", "model_name": spacy_model}],
             ner_model_configuration=NerModelConfiguration(
                 model_to_presidio_entity_mapping={"PERSON": "PERSON"}
             ),
         )
-        self._structured = [
+        self._nlp.load()
+        assert self._nlp.nlp  # noqa: S101  Set by load().
+        # Name recognition does not use the other stages, which take most of the time.
+        self._nlp.nlp["en"].select_pipes(enable="ner")
+        self._structured: list[EntityRecognizer] = [
             AadhaarRecognizer(),
             PanRecognizer(),
             IndianPhoneRecognizer(),
             UpiRecognizer(),
             AnyEmailRecognizer(),
         ]
-        registry = RecognizerRegistry(
-            recognizers=[
-                NameCueRecognizer(),
-                NameListRecognizer(),
-                SpacyRecognizer(supported_entities=["PERSON"]),
-            ]
-        )
-        self._engine = AnalyzerEngine(registry=registry, nlp_engine=nlp_engine)
+        self._names: list[EntityRecognizer] = [
+            NameCueRecognizer(),
+            NameListRecognizer(),
+            SpacyRecognizer(supported_entities=["PERSON"]),
+        ]
         self.detect("Warm up: Asha Rao")
 
     def detect(self, text: str, names: bool = True, label: str = "") -> list[Span]:
-        """Find PII. `names=False` skips the language model, for identifier fields.
-        `label` is the JSON key of the value, used as a cue."""
-        folded, ranges = fold(text)
-        if not folded or folded.isspace():
-            return []
-        prefix = f"{label}: " if label else ""
-        # Called directly: the engine compares every result with every other, which
-        # is slow for a long list of phone numbers.
-        results = [
-            result
-            for recognizer in self._structured
-            for result in recognizer.analyze(prefix + folded, [recognizer.entity])
+        return self.detect_all([(text, names, label)])[0]
+
+    def detect_all(self, items: list[tuple[str, bool, str]]) -> list[list[Span]]:
+        """Find PII in many strings, given as (text, names, label). `names=False` skips
+        the name search, for identifier fields. `label` is the JSON key of the value,
+        used as a cue. The language model runs in batches, as one call per string is slow."""
+        folded = [(*fold(text), f"{label}: " if label else "") for text, _, label in items]
+        inputs = [prefix + text for text, _, prefix in folded]
+        searched = [
+            index
+            for index, (_, names, _) in enumerate(items)
+            if names and folded[index][0] and not folded[index][0].isspace()
         ]
-        if names:
-            results += self._engine.analyze(prefix + folded, language="en", entities=["PERSON"])
+        batch = self._nlp.process_batch([inputs[index] for index in searched], "en", batch_size=64)
+        artifacts = dict(zip(searched, (result[1] for result in batch), strict=True))
+        return [
+            self._spans(text, ranges, prefix, artifacts.get(index))
+            for index, (text, ranges, prefix) in enumerate(folded)
+        ]
+
+    def _spans(
+        self,
+        folded: str,
+        ranges: list[tuple[int, int]] | None,
+        prefix: str,
+        artifacts: NlpArtifacts | None,
+    ) -> list[Span]:
+        recognizers = self._structured + (self._names if artifacts else [])
         spans: list[Span] = []
-        for result in results:
-            start, end = max(0, result.start - len(prefix)), result.end - len(prefix)
-            if end <= start:
-                continue
-            span = Span(result.entity_type, start, end)
-            spans.extend(_names_in(span, folded) if span.entity == "PERSON" else [span])
+        for recognizer in recognizers:
+            entity = recognizer.supported_entities[0]
+            for result in recognizer.analyze(prefix + folded, [entity], artifacts):  # type: ignore[arg-type]
+                start, end = max(0, result.start - len(prefix)), result.end - len(prefix)
+                if end <= start:
+                    continue
+                span = Span(entity, start, end)
+                spans.extend(_names_in(span, folded) if entity == "PERSON" else [span])
         spans = _without_overlaps(spans, folded)
         if ranges is None:
             return spans

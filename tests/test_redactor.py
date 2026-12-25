@@ -3,7 +3,7 @@ import time
 
 import pytest
 
-from pii_shield.redactor import StreamRestorer, redact, restore
+from pii_shield.redactor import StreamRestorer, _original, redact, restore
 
 MAPPING = {"<PERSON_1>": 'Asha "A" Rao', "<PHONE_1>": "9876543210", "<PHONE_10>": "9876543211"}
 
@@ -154,7 +154,9 @@ def test_red_team_text_does_not_leak(detector, text, secrets):
     redacted, mapping = redact(payload, detector)
     sent = redacted["messages"][0]["content"].replace("email", "")
     assert [s for s in secrets if s in sent] == []
-    assert restore(redacted, mapping) == payload
+    # Escaped letters come back decoded, and line breaks inside numbers as spaces.
+    restored = restore(redacted, mapping)["messages"][0]["content"]
+    assert _original(restored) == _original(text)
 
 
 @pytest.mark.parametrize(
@@ -217,3 +219,82 @@ def test_hostile_input_is_not_slow(detector, unit):
     started = time.perf_counter()
     detector.detect(unit * (100_000 // len(unit)), names=False)
     assert time.perf_counter() - started < 15
+
+
+def send(detector, **body):
+    redacted, mapping = redact({"messages": [], **body}, detector)
+    return json.dumps(redacted, ensure_ascii=False), mapping
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Send to q8842x@okaxis-GPay", "q8842x@okaxis_1", "UPI q8842x@okaxis.2 items"],
+)
+def test_upi_id_joined_to_other_text_is_redacted(detector, text):
+    assert "q8842x" not in send(detector, user=text)[0]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "phone 9876 5432 10",
+        "phone 98 765 43210",
+        "phone 987 65 43210",
+        "+91 987 6543 210",
+        "+91-98-76543210",
+    ],
+)
+def test_phone_in_an_unusual_grouping_is_redacted(detector, text):
+    assert list(send(detector, user=text)[1].values()) == [text.removeprefix("phone ")]
+
+
+def test_many_short_strings_are_not_slow(detector):
+    started = time.perf_counter()
+    send(detector, metadata=[f"item {i}" for i in range(4000)])
+    assert time.perf_counter() - started < 8
+
+
+def test_batched_strings_keep_their_own_names(detector):
+    texts = ["Call Priya Sharma", "ok", "", "Rahul Verma is here", " "]
+    assert detector.detect_all([(text, True, "") for text in texts]) == [
+        detector.detect(text) for text in texts
+    ]
+
+
+def test_escaped_name_is_restored_as_text(detector):
+    content = json.dumps({"name": "सुनीता शर्मा"})
+    messages = [{"role": "tool", "content": content}, {"role": "user", "content": "सुनीता शर्मा"}]
+    sent, mapping = send(detector, messages=messages)
+    assert mapping == {"<PERSON_1>": "सुनीता शर्मा"}
+    assert "u0938" not in sent
+    assert "सुनीता" not in sent
+
+
+def test_names_used_as_keys_are_redacted(detector):
+    assert "Priya" not in send(detector, metadata={"Priya Sharma": 5000})[0]
+
+
+def test_custom_and_legacy_function_names_are_left_alone(detector):
+    body = {
+        "tools": [{"type": "custom", "custom": {"name": "lookup"}}],
+        "functions": [{"name": "get_weather"}],
+        "function_call": {"name": "get_weather"},
+    }
+    assert send(detector, **body)[1] == {}
+    # The same keys in ordinary data hold ordinary names.
+    assert "Priya" not in send(detector, metadata={"custom": {"name": "Priya"}})[0]
+
+
+def test_streamed_custom_tool_input_is_restored():
+    restorer = StreamRestorer(MAPPING)
+    text = ""
+    for part in ("call <PHO", "NE_1>"):
+        delta = {"tool_calls": [{"index": 0, "custom": {"input": part}}]}
+        for chunk in restorer.feed({"choices": [{"index": 0, "delta": delta}]}):
+            text += chunk["choices"][0]["delta"]["tool_calls"][0]["custom"]["input"]
+    assert text == "call 9876543210"
+
+
+def test_restored_numbers_never_break_json(detector):
+    _, mapping = send(detector, user="Customer phone is 98765\n43210")
+    assert json.loads(restore('{"phone":"<PHONE_1>"}', mapping)) == {"phone": "98765 43210"}

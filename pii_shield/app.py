@@ -91,7 +91,7 @@ async def sse_lines(response: httpx.Response) -> AsyncIterator[str]:
 
 
 def sse(chunk: dict[str, Any]) -> str:
-    return f"data: {json.dumps(chunk, ensure_ascii=False)}\n\n"
+    return f"data: {json.dumps(chunk)}\n\n"
 
 
 async def restored_stream(response: httpx.Response, mapping: dict[str, str]) -> AsyncIterator[str]:
@@ -235,9 +235,10 @@ def create_app(
                 headers,
             )
         try:
-            content = json.dumps(restore(reply.json(), originals), ensure_ascii=False)
+            content = json.dumps(restore(reply.json(), originals)).encode()
         except ValueError:
-            content = restore_text(reply.text, originals)
+            text = restore_text(reply.text, originals)
+            content = text.encode(reply.encoding or "utf-8", "replace")
         return Response(content, reply.status_code, headers)
 
     @app.post("/v1/chat/completions")

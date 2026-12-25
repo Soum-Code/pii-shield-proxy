@@ -2,10 +2,11 @@
 
 import json
 import re
+import unicodedata
 from collections import Counter
 from typing import Any, Protocol
 
-from pii_shield.detector import Detector, Span
+from pii_shield.detector import Detector
 
 PLACEHOLDER = re.compile(r"<([A-Z]+)_(\d+)>")
 
@@ -23,7 +24,15 @@ PROSE_KEYS = {"content", "text", "arguments"}
 NUMERIC_KEYS = {"seed", "minimum", "maximum"}
 
 # Reply fields that arrive in fragments when streaming.
-FRAGMENTED_KEYS = {"content", "text", "refusal", "reasoning", "reasoning_content", "arguments"}
+FRAGMENTED_KEYS = {
+    "content",
+    "text",
+    "refusal",
+    "reasoning",
+    "reasoning_content",
+    "arguments",
+    "input",
+}
 
 MIN_ID_DIGITS = 10
 
@@ -45,6 +54,25 @@ def _names_function(node: dict[str, Any], parent: str) -> bool:
     )
 
 
+def _role_of(key: str, node: dict[str, Any]) -> str:
+    """Treat custom tools and the older top-level `functions` list as functions."""
+    custom = key == "custom" and node.get("type") == "custom"
+    return "function" if custom or (key == "functions" and "messages" in node) else key
+
+
+def _original(value: str) -> str:
+    """The text to put back. Letters written as `\\u0938` are decoded, so that they read
+    properly outside the JSON they came from. Line breaks inside a number become spaces,
+    since they would break JSON written by the LLM."""
+
+    def decoded(match: re.Match[str]) -> str:
+        char = chr(int(match[1], 16))
+        plain = unicodedata.category(char)[0] != "C" and char not in '"\\'
+        return char if plain else match[0]
+
+    return re.sub(r"[\r\n\t]+", " ", re.sub(r"\\{1,8}u([0-9a-fA-F]{4})", decoded, value))
+
+
 def _walk(node: Any, rewrite: Rewriter, key: str = "", names: bool = True) -> Any:
     """Copy a JSON value, rewriting every string, object key and long integer."""
     if isinstance(node, str):
@@ -54,7 +82,10 @@ def _walk(node: Any, rewrite: Rewriter, key: str = "", names: bool = True) -> An
     if isinstance(node, dict):
         identifiers = IDENTIFIER_KEYS | ({"name"} if _names_function(node, key) else set())
         return {
-            rewrite(name, names=False): _walk(value, rewrite, name, name not in identifiers)
+            # One word could be a field name, so names are looked for only in longer keys.
+            rewrite(name, names=" " in name): _walk(
+                value, rewrite, _role_of(name, node), name not in identifiers
+            )
             for name, value in node.items()
         }
     if isinstance(node, list):
@@ -79,23 +110,25 @@ def _walk_arguments(raw: str, rewrite: Rewriter) -> str:
 
 def redact(payload: dict[str, Any], detector: Detector) -> tuple[dict[str, Any], dict[str, str]]:
     """Return the payload with PII replaced, and the placeholder-to-original map."""
-    found: dict[tuple[str, bool, str], list[Span]] = {}
+    texts: dict[tuple[str, bool, str], None] = {}  # Used as an ordered set.
     reserved: set[str] = set()
 
     def scan(text: str, names: bool = True, label: str = "") -> str:
-        if (text, names, label) not in found:
-            found[text, names, label] = detector.detect(text, names, label)
+        if (text, names, label) not in texts:
+            texts[text, names, label] = None
             reserved.update(match[0] for match in PLACEHOLDER.finditer(text))
         return text
 
     _walk(payload, scan)
+    found = dict(zip(texts, detector.detect_all(list(texts)), strict=True))
 
     # A name found in one place may be missed in another, so look for it everywhere.
     known_names = {
-        text[span.start : span.end]
+        name
         for (text, _, _), spans in found.items()
         for span in spans
         if span.entity == "PERSON" and span.end - span.start >= 3
+        for name in (text[span.start : span.end], _original(text[span.start : span.end]))
     }
     known = _any_of(known_names)
     # In keys and identifiers, only full names: one word could be a field name.
@@ -104,7 +137,8 @@ def redact(payload: dict[str, Any], detector: Detector) -> tuple[dict[str, Any],
     tokens: dict[str, str] = {}
     counters: Counter[str] = Counter()
 
-    def token_for(entity: str, value: str) -> str:
+    def token_for(entity: str, raw: str) -> str:
+        value = _original(raw)
         while value not in tokens:
             counters[entity] += 1
             token = f"<{entity}_{counters[entity]}>"

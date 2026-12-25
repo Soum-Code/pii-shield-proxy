@@ -235,3 +235,47 @@ def test_ttl_must_outlive_the_upstream_timeout():
 
     with pytest.raises(ValueError, match="VAULT_TTL_SECONDS"):
         Settings(vault_ttl_seconds=30, upstream_timeout_seconds=60)
+
+
+def fixed_reply(content, content_type="application/json"):
+    headers = {"content-type": content_type}
+    return httpx.MockTransport(lambda _: httpx.Response(200, content=content, headers=headers))
+
+
+async def test_half_an_emoji_passes_through(proxy):
+    reply = (
+        rb'{"choices":[{"index":0,"message":{"content":"hi \ud83d"},"delta":{"content":"\ud83d"}}]}'
+    )
+    async with proxy(fixed_reply(reply)) as client:
+        response = await client.post(URL, json=chat("hi"))
+    assert response.json() == json.loads(reply)
+    stream = fixed_reply(b"data: " + reply + b"\n\n", "text/event-stream")
+    async with proxy(stream) as client:
+        response = await client.post(URL, json=chat("hi", stream=True))
+    assert streamed_text(response.text) == "\ud83d"
+
+
+async def test_line_separator_does_not_split_a_streamed_chunk(proxy):
+    chunk = json.dumps(
+        {"choices": [{"index": 0, "delta": {"content": "a\u2028b"}}]}, ensure_ascii=False
+    )
+    async with proxy(fixed_reply(f"data: {chunk}\n\n".encode(), "text/event-stream")) as client:
+        response = await client.post(URL, json=chat("hi", stream=True))
+    assert streamed_text(response.text) == "a\u2028b"
+
+
+async def test_text_error_keeps_its_charset(proxy):
+    page = fixed_reply("désolé".encode("latin-1"), "text/html; charset=iso-8859-1")
+    async with proxy(page) as client:
+        assert (await client.post(URL, json=chat("hi"))).text == "désolé"
+
+
+async def test_trickling_reply_times_out(proxy):
+    async def trickle():
+        for _ in range(30):
+            yield b" "
+            await asyncio.sleep(0.1)
+
+    upstream = httpx.MockTransport(lambda _: httpx.Response(200, content=trickle()))
+    async with proxy(upstream, settings={"upstream_timeout_seconds": 0.5}) as client:
+        assert (await client.post(URL, json=chat("hi"))).status_code == 504
