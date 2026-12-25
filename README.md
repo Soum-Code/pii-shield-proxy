@@ -16,7 +16,7 @@ You get back   Priya Sharma, Aadhaar 2341 2341 2346, UPI priya@okaxis
 - **Runs offline.** A mock LLM is included, so you need no API key.
 
 > [!WARNING]
-> Names still leak: 22 of 146 test prompts containing names sent all or part of one to the LLM. No other type leaked in testing. See [Results](#results).
+> Names still leak: 23 of 145 test prompts containing names sent all or part of one to the LLM. No other type leaked in testing. See [Results](#results).
 
 ## Quick start
 
@@ -116,7 +116,7 @@ flowchart LR
 | Phone | Indian mobile formats, including `+91`, spaces, hyphens and brackets |
 | UPI | Known bank and app handles; other handles near payment words |
 | Email | Standard and internal domains |
-| Name | [Presidio](https://github.com/microsoft/presidio) with spaCy, a list of Indian names, and cues such as "mera naam" |
+| Name | [Presidio](https://github.com/microsoft/presidio) with spaCy, a list of Indian names matched by sound, table columns such as "patient", and cues such as "mera naam" |
 
 Every string, field name and long number in a request is checked, including tool-call arguments. Escaped text, invisible characters and Devanagari digits are decoded first, so they cannot hide a number. When unsure, it redacts: a false alarm is undone in the reply, a leak cannot be.
 
@@ -124,20 +124,20 @@ More detail: [architecture](docs/ARCHITECTURE.md), [specification and threat mod
 
 ## Results
 
-Measured on 220 synthetic prompts, written by an AI agent that never saw the detector. They were never used to tune it.
+Measured on 220 synthetic prompts, written by an AI agent that never saw the detector. The detector was not tuned on them.
 
 | Type | Labels | Precision | Recall | Prompts that leaked all or part of a value |
 |---|---|---|---|---|
-| Aadhaar | 13 | 1.000 | 1.000 | 0 |
-| PAN | 14 | 1.000 | 1.000 | 0 |
-| Phone | 15 | 1.000 | 1.000 | 0 |
-| UPI | 13 | 1.000 | 1.000 | 0 |
-| Email | 14 | 1.000 | 1.000 | 0 |
-| **Name** | 182 | **0.701** | **0.929** | **22** |
+| Aadhaar | 10 | 1.000 | 1.000 | 0 |
+| PAN | 11 | 1.000 | 1.000 | 0 |
+| Phone | 10 | 0.909 | 1.000 | 0 |
+| UPI | 10 | 1.000 | 1.000 | 0 |
+| Email | 11 | 1.000 | 1.000 | 0 |
+| **Name** | 196 | **0.717** | **0.929** | **23** |
 
-- **Names:** stock Presidio finds 0.709 of them on the same prompts. Lowercase and Devanagari names are the weakest. About 3 in 10 name redactions are false alarms.
-- **Larger check of the other types:** an earlier set with 220 more labels also had no leaks. Aadhaar precision there was 0.849, below the 0.85 target, because 8 order numbers happened to pass the Aadhaar checksum.
-- **Added latency:** 21 ms at the median and 36 ms at p95, for short prompts one at a time on a Ryzen 7 8840HS. With 8 requests at once, throughput is about 40 per second.
+- **Names:** stock Presidio finds 0.648 of them on the same prompts. Uncommon names and names in capitals are the weakest. About 3 in 10 name redactions are false alarms, and 37 of 70 prompts with no personal data had something redacted.
+- **Larger check of the other types:** two earlier sets, now used for tuning, also had no leaks. Aadhaar precision on the first was 0.849, below the 0.85 target, because 8 order numbers happened to pass the Aadhaar checksum.
+- **Added latency:** about 13 ms at the median and 17 ms at p95, for short prompts one at a time on a Ryzen 7 8840HS. With 8 requests at once, throughput is about 50 per second. Both vary with what else the machine is doing.
 - **Memory:** 500 to 750 MB for the proxy, 8 MB for Redis.
 
 Synthetic text is easier than real text, so expect lower scores in practice. See the [full benchmark](eval/results/benchmark.md), and [every miss and false alarm](eval/results/benchmark.json).
@@ -147,7 +147,7 @@ Synthetic text is easier than real text, so expect lower scores in practice. See
 - It supports data minimisation under India's DPDP Act. **It does not make you compliant**, and reversible placeholders are not anonymisation.
 - It does not authenticate callers. Compose exposes it to your machine only; keep it on a trusted network.
 - Images, audio and files cannot be checked, so those requests are rejected.
-- Requests over 100 KB are rejected by default. A 100 KB request takes about 9 seconds to check.
+- Requests over 100 KB are rejected by default. A 100 KB request can take about 9 seconds to check.
 - Disguised PII ("ravi at example dot com") and names in Indian scripts other than Devanagari are not found.
 - A phone or Aadhaar number sent as a JSON number comes back as text.
 

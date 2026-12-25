@@ -1,0 +1,220 @@
+{"id": "n001", "text": "Swiggy se order kiya tha, paneer tikka thanda aaya, complaint likho", "entities": [], "tags": ["negative", "hinglish"]}
+{"id": "n002", "text": "सुरेश को कल की बैठक के बारे में एक छोटा संदेश लिख दो।", "entities": [{"type": "PERSON", "value": "सुरेश"}], "tags": ["devanagari"]}
+{"id": "n003", "text": "Pooja ne kal ka report abhi tak nahi bheja, ek polite reminder likh do", "entities": [{"type": "PERSON", "value": "Pooja"}], "tags": ["hinglish"]}
+{"id": "n004", "text": "Mummy ne bola doodh aur dahi le aana, list bana do", "entities": [], "tags": ["negative", "hinglish"]}
+{"id": "n005", "text": "Papa ka naam Omprakash Vishwakarma hai aur PAN DLWPV8823K, form mein kahan likhna hai?", "entities": [{"type": "PERSON", "value": "Omprakash Vishwakarma"}, {"type": "PAN", "value": "DLWPV8823K"}], "tags": ["hinglish"]}
+{"id": "n006", "text": "tsering and me are going to spiti in june, give itinerary for 6 days", "entities": [{"type": "PERSON", "value": "tsering"}], "tags": ["lowercase", "uncommon"]}
+{"id": "n007", "text": "Cite this as A. B. Deshpande and N. Qureshi, 2016, vol. 4.", "entities": [{"type": "PERSON", "value": "A. B. Deshpande"}, {"type": "PERSON", "value": "N. Qureshi"}], "tags": []}
+{"id": "n008", "text": "Doctor Sameera Siddiqui ne ye dawai likhi hai, khaane ke baad leni hai ya pehle?", "entities": [{"type": "PERSON", "value": "Sameera Siddiqui"}], "tags": ["hinglish"]}
+{"id": "n009", "text": "हरिशंकर परसाल जी की दुकान का किराया तीन महीने से बाकी है।", "entities": [{"type": "PERSON", "value": "हरिशंकर परसाल"}], "tags": ["devanagari", "uncommon"]}
+{"id": "n010", "text": "KIND ATTN: FREDDY MISTRY, ACCOUNTS PAYABLE", "entities": [{"type": "PERSON", "value": "FREDDY MISTRY"}], "tags": ["caps", "uncommon"]}
+{"id": "n011", "text": "make a rota for suman, ravi, shaheen and pinto, one person each evening", "entities": [{"type": "PERSON", "value": "suman"}, {"type": "PERSON", "value": "ravi"}, {"type": "PERSON", "value": "shaheen"}, {"type": "PERSON", "value": "pinto"}], "tags": ["lowercase"]}
+{"id": "n012", "text": "Explain the Raman effect for a class 12 student.", "entities": [], "tags": ["negative"]}
+{"id": "n013", "text": "Shri Balwant Rai will inaugurate the new wing on Monday.", "entities": [{"type": "PERSON", "value": "Balwant Rai"}], "tags": []}
+{"id": "n014", "text": "Neighbour kid Tamizhselvan needs help with quadratic equations, class 10 level.", "entities": [{"type": "PERSON", "value": "Tamizhselvan"}], "tags": ["uncommon"]}
+{"id": "n015", "text": "प्रिय निधि, तुम्हारा पत्र मिला, पढ़कर बहुत अच्छा लगा।", "entities": [{"type": "PERSON", "value": "निधि"}], "tags": ["devanagari"]}
+{"id": "n016", "text": "Ask Thangjam whether the Imphal vendor has shipped the looms.", "entities": [{"type": "PERSON", "value": "Thangjam"}], "tags": ["uncommon"]}
+{"id": "n017", "text": "i told kavya to send money on kavya.r92@okaxis but it failed twice, why", "entities": [{"type": "PERSON", "value": "kavya"}, {"type": "UPI", "value": "kavya.r92@okaxis"}], "tags": ["lowercase"]}
+{"id": "n018", "text": "NAME: JASWINDER SINGH BRAR\nFATHER'S NAME: KARNAIL SINGH BRAR\nPAN: BRKPB4471L", "entities": [{"type": "PERSON", "value": "JASWINDER SINGH BRAR"}, {"type": "PERSON", "value": "KARNAIL SINGH BRAR"}, {"type": "PAN", "value": "BRKPB4471L"}], "tags": ["caps", "structured"]}
+{"id": "n019", "text": "Does Tata Motors pay a higher dividend than Mahindra & Mahindra?", "entities": [], "tags": ["negative"]}
+{"id": "n020", "text": "TypeError: Cannot read properties of undefined (reading 'Rose') at Chart.render (Chart.js:214)", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n021", "text": "IMPS/P2A/V SRINIVASA RAO/SBIN/TILES PAYMENT", "entities": [{"type": "PERSON", "value": "V SRINIVASA RAO"}], "tags": ["caps", "structured"]}
+{"id": "n022", "text": "Kindly send the minutes to R. K. Bhattacharjee before noon.", "entities": [{"type": "PERSON", "value": "R. K. Bhattacharjee"}], "tags": []}
+{"id": "n023", "text": "pls fix grammar: arokiaraj have went to the site and he dont call back", "entities": [{"type": "PERSON", "value": "arokiaraj"}], "tags": ["lowercase", "uncommon"]}
+{"id": "n024", "text": "bhai vikrant ka number de +91 98203 41167 ye wala band aa raha hai", "entities": [{"type": "PERSON", "value": "vikrant"}, {"type": "PHONE", "value": "+91 98203 41167"}], "tags": ["hinglish", "lowercase"]}
+{"id": "n025", "text": "Sent by Vaishnavi from my phone. Please ignore typos.", "entities": [{"type": "PERSON", "value": "Vaishnavi"}], "tags": ["structured"]}
+{"id": "n026", "text": "The Asian Paints shade 'Morning Glory' looks greener than the card.", "entities": [], "tags": ["negative"]}
+{"id": "n027", "text": "Rameshwar Tiwari ji ka pension form kaise bharna hai, Aadhaar 8260 3375 1491 hai, step by step batao", "entities": [{"type": "PERSON", "value": "Rameshwar Tiwari"}, {"type": "AADHAAR", "value": "8260 3375 1491"}], "tags": ["hinglish"]}
+{"id": "n028", "text": "Ask Happy Singh if the shop is open on Sunday, his PAN for the bill is AKLPS9075J.", "entities": [{"type": "PERSON", "value": "Happy Singh"}, {"type": "PAN", "value": "AKLPS9075J"}], "tags": ["uncommon"]}
+{"id": "n029", "text": "Capt. Yumnam Ibochouba was posted to Leh in 2009.", "entities": [{"type": "PERSON", "value": "Yumnam Ibochouba"}], "tags": ["uncommon"]}
+{"id": "n030", "text": "sku,brand,mrp\n5501,Amul Gold,68\n5502,Mother Dairy,66\n5503,Nandini,52", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n031", "text": "Compare Bajaj Pulsar and Hero Splendor on mileage and service cost.", "entities": [], "tags": ["negative"]}
+{"id": "n032", "text": "Behroze Daruwalla and Nergish Contractor designed the original logo in 1987.", "entities": [{"type": "PERSON", "value": "Behroze Daruwalla"}, {"type": "PERSON", "value": "Nergish Contractor"}], "tags": ["uncommon"]}
+{"id": "n033", "text": "Write a product description for Shakti Bhog Atta, 10 kg pack.", "entities": [], "tags": ["negative"]}
+{"id": "n034", "text": "Exit interview: Farheen cited long commute and lack of growth as reasons.", "entities": [{"type": "PERSON", "value": "Farheen"}], "tags": []}
+{"id": "n035", "text": "{\"user\":{\"first_name\":\"Oviya\",\"phone\":\"8056217743\"},\"plan\":\"gold\"}", "entities": [{"type": "PERSON", "value": "Oviya"}, {"type": "PHONE", "value": "8056217743"}], "tags": ["structured"]}
+{"id": "n036", "text": "श्रीमती विमला देवी का आधार नंबर 7345 1902 6683 है, आवेदन पत्र बना दो।", "entities": [{"type": "PERSON", "value": "विमला देवी"}, {"type": "AADHAAR", "value": "7345 1902 6683"}], "tags": ["devanagari"]}
+{"id": "n037", "text": "Tell Aparajita I will be fifteen minutes late to the viva.", "entities": [{"type": "PERSON", "value": "Aparajita"}], "tags": []}
+{"id": "n038", "text": "Is UPI pe paise bhejo 7702315648@ibl, aur confirm karo", "entities": [{"type": "UPI", "value": "7702315648@ibl"}], "tags": ["hinglish"]}
+{"id": "n039", "text": "Kenji Watanabe and Olivia Bennett will join the call from Osaka and Leeds.", "entities": [{"type": "PERSON", "value": "Kenji Watanabe"}, {"type": "PERSON", "value": "Olivia Bennett"}], "tags": []}
+{"id": "n040", "text": "Thanks and regards,\nAshfaque Hussain\nMob: +91-9007714582\nashfaque@example.com", "entities": [{"type": "PERSON", "value": "Ashfaque Hussain"}, {"type": "PHONE", "value": "+91-9007714582"}, {"type": "EMAIL", "value": "ashfaque@example.com"}], "tags": ["structured"]}
+{"id": "n041", "text": "M.S. Gill has objected to clause 7. Draft a reply.", "entities": [{"type": "PERSON", "value": "M.S. Gill"}], "tags": []}
+{"id": "n042", "text": "ok so faizan owes me 1200 and joel owes 450, who pays what for the cab", "entities": [{"type": "PERSON", "value": "faizan"}, {"type": "PERSON", "value": "joel"}], "tags": ["lowercase"]}
+{"id": "n043", "text": "How far is Salem from Madurai by road?", "entities": [], "tags": ["negative"]}
+{"id": "n044", "text": "ERROR payment failed user=ishita.dutta@example.in vpa=ishitad@paytm code=U30", "entities": [{"type": "EMAIL", "value": "ishita.dutta@example.in"}, {"type": "UPI", "value": "ishitad@paytm"}], "tags": ["structured"]}
+{"id": "n045", "text": "FINAL REMINDER: ELECTRICITY BILL DUE ON 15 MARCH. PAY AT ANY BESCOM COUNTER.", "entities": [], "tags": ["negative", "caps"]}
+{"id": "n046", "text": "The feedback from Fatima was that the onboarding form has too many steps.", "entities": [{"type": "PERSON", "value": "Fatima"}], "tags": []}
+{"id": "n047", "text": "Dr. Reddy's Laboratories reported higher revenue this quarter.", "entities": [], "tags": ["negative"]}
+{"id": "n048", "text": "I'm writing a eulogy for my grandfather, Venkateshwara Prasad Chaganti, a retired railway guard.", "entities": [{"type": "PERSON", "value": "Venkateshwara Prasad Chaganti"}], "tags": []}
+{"id": "n049", "text": "Our cook Kamala asked for an advance of 3000, sent to kamala.cook@axl. Write a simple receipt for it.", "entities": [{"type": "PERSON", "value": "Kamala"}, {"type": "UPI", "value": "kamala.cook@axl"}], "tags": []}
+{"id": "n050", "text": "sakshi aur tanmay dono late aaye the aaj, hr ko mail likh do", "entities": [{"type": "PERSON", "value": "sakshi"}, {"type": "PERSON", "value": "tanmay"}], "tags": ["hinglish", "lowercase"]}
+{"id": "n051", "text": "मेरी बेटी काव्या के लिए दस वाक्यों का भाषण चाहिए।", "entities": [{"type": "PERSON", "value": "काव्या"}], "tags": ["devanagari"]}
+{"id": "n052", "text": "NOTICE: MARIMUTHU PANDIAN AND CHELLAMMAL ARE HEREBY DIRECTED TO APPEAR ON 12 MARCH.", "entities": [{"type": "PERSON", "value": "MARIMUTHU PANDIAN"}, {"type": "PERSON", "value": "CHELLAMMAL"}], "tags": ["caps", "uncommon"]}
+{"id": "n053", "text": "दत्तात्रय भोसले आणि यशोदा भोसले यांच्या नावे सातबारा आहे.", "entities": [{"type": "PERSON", "value": "दत्तात्रय भोसले"}, {"type": "PERSON", "value": "यशोदा भोसले"}], "tags": ["devanagari", "uncommon"]}
+{"id": "n054", "text": "Contract between Bluefin Traders and Jignesh Ramanlal Vaghela expires in March.", "entities": [{"type": "PERSON", "value": "Jignesh Ramanlal Vaghela"}], "tags": []}
+{"id": "n055", "text": "| Name | Role |\n|---|---|\n| Chirag Thakkar | Dev |\n| Bincy Varghese | QA |", "entities": [{"type": "PERSON", "value": "Chirag Thakkar"}, {"type": "PERSON", "value": "Bincy Varghese"}], "tags": ["structured"]}
+{"id": "n056", "text": "pan_no=GMYPD3907H&fy=2025-26&form=26AS returned 404, why?", "entities": [{"type": "PAN", "value": "GMYPD3907H"}], "tags": ["structured"]}
+{"id": "n057", "text": "My colleague Khushi was upset after the review, how should I talk to her?", "entities": [{"type": "PERSON", "value": "Khushi"}], "tags": []}
+{"id": "n058", "text": "my manager priyanka menon keeps moving the deadline, how do i push back nicely", "entities": [{"type": "PERSON", "value": "priyanka menon"}], "tags": ["lowercase"]}
+{"id": "n059", "text": "Agenda\n1. Budget Review\n2. Hiring Plan\n3. Vendor Selection\n4. Any Other Business", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n060", "text": "Is Godrej Interio furniture better than Durian for a small flat?", "entities": [], "tags": ["negative"]}
+{"id": "n061", "text": "The office is on Mahatma Gandhi Road, next to the State Bank of India branch.", "entities": [], "tags": ["negative"]}
+{"id": "n062", "text": "अश्विनी जोशी यांना धन्यवाद पत्र लिहायचे आहे.", "entities": [{"type": "PERSON", "value": "अश्विनी जोशी"}], "tags": ["devanagari"]}
+{"id": "n063", "text": "Why did Ezhilarasi get a higher rating than the others? Compare the notes.", "entities": [{"type": "PERSON", "value": "Ezhilarasi"}], "tags": ["uncommon"]}
+{"id": "n064", "text": "Please check if Zoramthangi Ralte is eligible for the travel allowance, Aadhaar 3916 5528 7046.", "entities": [{"type": "PERSON", "value": "Zoramthangi Ralte"}, {"type": "AADHAAR", "value": "3916 5528 7046"}], "tags": ["uncommon"]}
+{"id": "n065", "text": "The complaint was filed by Arvinder Kaur Sethi against the builder, Naveen Bansal. Her PAN is CJTPS1864D.", "entities": [{"type": "PERSON", "value": "Arvinder Kaur Sethi"}, {"type": "PERSON", "value": "Naveen Bansal"}, {"type": "PAN", "value": "CJTPS1864D"}], "tags": []}
+{"id": "n066", "text": "The land was sold by Budhram Hansda to Chotelal Marandi in 1998; explain the mutation process.", "entities": [{"type": "PERSON", "value": "Budhram Hansda"}, {"type": "PERSON", "value": "Chotelal Marandi"}], "tags": ["uncommon"]}
+{"id": "n067", "text": "Birsa and I are splitting the rent 60-40, make a small table for twelve months.", "entities": [{"type": "PERSON", "value": "Birsa"}], "tags": ["uncommon"]}
+{"id": "n068", "text": "The thesis was examined by P. Jayachandran of the physics department.", "entities": [{"type": "PERSON", "value": "P. Jayachandran"}], "tags": []}
+{"id": "n069", "text": "Invoice INV-2026-004417 for Rs 98,40,000 was paid through RTGS on 14/02/2026.", "entities": [], "tags": ["negative"]}
+{"id": "n070", "text": "INSERT INTO members (name, pan) VALUES ('Aravind Swaminathan', 'FJSPS5548N');", "entities": [{"type": "PERSON", "value": "Aravind Swaminathan"}, {"type": "PAN", "value": "FJSPS5548N"}], "tags": ["structured"]}
+{"id": "n071", "text": "Translate this letter for Shabana Ansari into simple English and mail it to shabana_a@example.in.", "entities": [{"type": "PERSON", "value": "Shabana Ansari"}, {"type": "EMAIL", "value": "shabana_a@example.in"}], "tags": []}
+{"id": "n072", "text": "Plan a menu with Litti Chokha, Thekua and Sattu Sharbat for a Bihari food stall.", "entities": [], "tags": ["negative"]}
+{"id": "n073", "text": "c/o Munni Devi, 34 F, fever x 3 days, no rash, BP 110/70. Suggest differentials.", "entities": [{"type": "PERSON", "value": "Munni Devi"}], "tags": ["structured"]}
+{"id": "n074", "text": "AADHAAR 4821 7730 9151 MOHD ARSHAD KHAN DOB 01/01/1990", "entities": [{"type": "AADHAAR", "value": "4821 7730 9151"}, {"type": "PERSON", "value": "MOHD ARSHAD KHAN"}], "tags": ["caps", "structured"]}
+{"id": "n075", "text": "Which is better for a beginner, Zerodha Kite or Groww?", "entities": [], "tags": ["negative"]}
+{"id": "n076", "text": "Toll-free helpline 1800 11 2211 is not working. Which Consumer Affairs portal can I use?", "entities": [], "tags": ["negative"]}
+{"id": "n077", "text": "can someone tell sushruth his pr broke the build again", "entities": [{"type": "PERSON", "value": "sushruth"}], "tags": ["lowercase", "uncommon"]}
+{"id": "n078", "text": "मैंने सलीम अंसारी से दो हजार रुपये उधार लिए थे, अब salim.ansari@okhdfcbank पर लौटाने हैं।", "entities": [{"type": "PERSON", "value": "सलीम अंसारी"}, {"type": "UPI", "value": "salim.ansari@okhdfcbank"}], "tags": ["devanagari"]}
+{"id": "n079", "text": "write a leave msg to anand sir, fever since yesterday", "entities": [{"type": "PERSON", "value": "anand"}], "tags": ["lowercase"]}
+{"id": "n080", "text": "Mohammed Shihabudheen from the Kozhikode team found the bug in the invoice module.", "entities": [{"type": "PERSON", "value": "Mohammed Shihabudheen"}], "tags": []}
+{"id": "n081", "text": "Which bank branch in Lajpat Nagar has a locker facility?", "entities": [], "tags": ["negative"]}
+{"id": "n082", "text": "Dr. Nandini Rao advised a repeat TSH in six weeks. What does that test measure?", "entities": [{"type": "PERSON", "value": "Nandini Rao"}], "tags": []}
+{"id": "n083", "text": "Smt. Kanchan Bala Das has requested a correction in her ration card, Aadhaar 9471 0682 3578.", "entities": [{"type": "PERSON", "value": "Kanchan Bala Das"}, {"type": "AADHAAR", "value": "9471 0682 3578"}], "tags": []}
+{"id": "n084", "text": "kya scene hai weekend ka, lonavala ya alibaug", "entities": [], "tags": ["negative", "hinglish", "lowercase"]}
+{"id": "n085", "text": "What is the best time to visit Mahabaleshwar and Panchgani?", "entities": [], "tags": ["negative"]}
+{"id": "n086", "text": "Bhai ye Jio ka recharge kitne ka hai ab, sasta wala batao", "entities": [], "tags": ["negative", "hinglish"]}
+{"id": "n087", "text": "The panel has Nongthombam Bidyarani, Rituparna Hazarika and one member from the ministry.", "entities": [{"type": "PERSON", "value": "Nongthombam Bidyarani"}, {"type": "PERSON", "value": "Rituparna Hazarika"}], "tags": ["uncommon"]}
+{"id": "n088", "text": "Please loop in Chinnadurai V for the borewell quotation, his number is 94433-20871.", "entities": [{"type": "PERSON", "value": "Chinnadurai V"}, {"type": "PHONE", "value": "94433-20871"}], "tags": ["uncommon"]}
+{"id": "n089", "text": "Our auditor Katarzyna Nowak lands in Mumbai on the 9th, plan her pickup with our driver Vithoba.", "entities": [{"type": "PERSON", "value": "Katarzyna Nowak"}, {"type": "PERSON", "value": "Vithoba"}], "tags": []}
+{"id": "n090", "text": "our team lead is gayathri krishnan, need a one line intro for the newsletter", "entities": [{"type": "PERSON", "value": "gayathri krishnan"}], "tags": ["lowercase"]}
+{"id": "n091", "text": "Kal Holi hai, office ke liye chhota sa message likh do", "entities": [], "tags": ["negative", "hinglish"]}
+{"id": "n092", "text": "asha hai aap theek honge, neeche diya gaya form bhar dijiye", "entities": [], "tags": ["negative", "hinglish", "lowercase"]}
+{"id": "n093", "text": "{\"customer\": \"Swapnil Wankhede\", \"email\": \"swapnil.w@example.com\", \"status\": \"active\"}", "entities": [{"type": "PERSON", "value": "Swapnil Wankhede"}, {"type": "EMAIL", "value": "swapnil.w@example.com"}], "tags": ["structured"]}
+{"id": "n094", "text": "yaar exam ka tension ho raha hai, kuch tips do na", "entities": [], "tags": ["negative", "hinglish", "lowercase"]}
+{"id": "n095", "text": "URGENT PLEASE CALL DINESH BEFORE THE BANK CLOSES", "entities": [{"type": "PERSON", "value": "DINESH"}], "tags": ["caps"]}
+{"id": "n096", "text": "S. Muthulakshmi and T. V. Raghavendra approved the purchase order.", "entities": [{"type": "PERSON", "value": "S. Muthulakshmi"}, {"type": "PERSON", "value": "T. V. Raghavendra"}], "tags": []}
+{"id": "n097", "text": "call ramesh at 9840127756 and ask abt the fridge", "entities": [{"type": "PERSON", "value": "ramesh"}, {"type": "PHONE", "value": "9840127756"}], "tags": ["lowercase"]}
+{"id": "n098", "text": "CONGRATULATIONS TO ABHINAV AND RIDDHIMA ON WINNING THE QUIZ!", "entities": [{"type": "PERSON", "value": "ABHINAV"}, {"type": "PERSON", "value": "RIDDHIMA"}], "tags": ["caps"]}
+{"id": "n099", "text": "My Himalaya Neem face wash expired in June, is it still safe?", "entities": [], "tags": ["negative"]}
+{"id": "n100", "text": "Vinod K is on leave, route his tickets to Sreelatha M.", "entities": [{"type": "PERSON", "value": "Vinod K"}, {"type": "PERSON", "value": "Sreelatha M"}], "tags": []}
+{"id": "n101", "text": "class Kiran(BaseModel):\n    wavelength: float\n    # ray model, not a user record", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n102", "text": "Cheque returned: drawer K. Elangovan, PAN BXWPE6629Q, reason: signature mismatch.", "entities": [{"type": "PERSON", "value": "K. Elangovan"}, {"type": "PAN", "value": "BXWPE6629Q"}], "tags": ["uncommon"]}
+{"id": "n103", "text": "Is Sai Baba Colony in Coimbatore a good area to rent a two bedroom flat?", "entities": [], "tags": ["negative"]}
+{"id": "n104", "text": "Is Lakme Eyeconic waterproof, or should I buy Maybelline?", "entities": [], "tags": ["negative"]}
+{"id": "n105", "text": "Got a message from Dhruvit that the Rajkot warehouse is flooded.", "entities": [{"type": "PERSON", "value": "Dhruvit"}], "tags": ["uncommon"]}
+{"id": "n106", "text": "क्या आयशा और ज़ैनब दोनों छात्रवृत्ति के लिए पात्र हैं?", "entities": [{"type": "PERSON", "value": "आयशा"}, {"type": "PERSON", "value": "ज़ैनब"}], "tags": ["devanagari"]}
+{"id": "n107", "text": "Imlirenla has finished the first draft of the grant proposal, please tighten the abstract.", "entities": [{"type": "PERSON", "value": "Imlirenla"}], "tags": ["uncommon"]}
+{"id": "n108", "text": "NEFT CR-HDFC0000412-TUSHAR VINAYAK GOKHALE-RENT NOV", "entities": [{"type": "PERSON", "value": "TUSHAR VINAYAK GOKHALE"}], "tags": ["caps", "structured"]}
+{"id": "n109", "text": "आशा है कि आप सब कुशल होंगे, कृपया नई किरण योजना की जानकारी भेजें।", "entities": [], "tags": ["negative", "devanagari"]}
+{"id": "n110", "text": "Explain the significance of Raksha Bandhan and Bhai Dooj to a ten year old.", "entities": [], "tags": ["negative"]}
+{"id": "n111", "text": "PATIENT: SAROJINI PATNAIK AGE 67 F WARD 3 BED 12 ATTENDANT BIKASH PATNAIK", "entities": [{"type": "PERSON", "value": "SAROJINI PATNAIK"}, {"type": "PERSON", "value": "BIKASH PATNAIK"}], "tags": ["caps", "structured"]}
+{"id": "n112", "text": "Rewrite: 'Lakshmi Narasimhan was not cooperative during the audit.' Make it neutral.", "entities": [{"type": "PERSON", "value": "Lakshmi Narasimhan"}], "tags": []}
+{"id": "n113", "text": "Loan guarantor Subrata Ghoshal has a PAN mismatch: AHGPG7312C on file.", "entities": [{"type": "PERSON", "value": "Subrata Ghoshal"}, {"type": "PAN", "value": "AHGPG7312C"}], "tags": []}
+{"id": "n114", "text": "Hiral Parekh gave two numbers, 098250 66713 and 6352118904. Which one looks like a mobile?", "entities": [{"type": "PERSON", "value": "Hiral Parekh"}, {"type": "PHONE", "value": "098250 66713"}, {"type": "PHONE", "value": "6352118904"}], "tags": []}
+{"id": "n115", "text": "Employee: Siddharth Balan\nRating: 3/5\nManager note: good with clients, weak on documentation.\nReviewer: Rukhsar Mirza\nPAN: DVSPB3390G", "entities": [{"type": "PERSON", "value": "Siddharth Balan"}, {"type": "PERSON", "value": "Rukhsar Mirza"}, {"type": "PAN", "value": "DVSPB3390G"}], "tags": ["structured"]}
+{"id": "n116", "text": "मकर संक्रांति पर तिल के लड्डू बनाने की विधि बताओ।", "entities": [], "tags": ["negative", "devanagari"]}
+{"id": "n117", "text": "Hi Tejaswini,\n\nPlease share the GST working for Q2.\n\nRegards,\nLokesh Gowda\nSenior Accountant", "entities": [{"type": "PERSON", "value": "Tejaswini"}, {"type": "PERSON", "value": "Lokesh Gowda"}], "tags": ["structured"]}
+{"id": "n118", "text": "The survey map was signed by J. D'Souza and the village accountant.", "entities": [{"type": "PERSON", "value": "J. D'Souza"}], "tags": []}
+{"id": "n119", "text": "my jasmine plant has yellow leaves, too much water or too little", "entities": [], "tags": ["negative", "lowercase"]}
+{"id": "n120", "text": "TRANSFER RS 25,000 TO SUNITA AGRAWAL TOWARDS SCHOOL FEES OF VIHAAN.", "entities": [{"type": "PERSON", "value": "SUNITA AGRAWAL"}, {"type": "PERSON", "value": "VIHAAN"}], "tags": ["caps"]}
+{"id": "n121", "text": "Mask the middle digits of 8173 6420 5597 and show me the regex.", "entities": [{"type": "AADHAAR", "value": "8173 6420 5597"}], "tags": []}
+{"id": "n122", "text": "What does Ashoka Buildcon do and how is it different from Larsen & Toubro?", "entities": [], "tags": ["negative"]}
+{"id": "n123", "text": "Ticket #48213\nRaised by: Monalisa Sahoo\nIssue: OTP not received on 91-7978450312\nPriority: P2", "entities": [{"type": "PERSON", "value": "Monalisa Sahoo"}, {"type": "PHONE", "value": "91-7978450312"}], "tags": ["structured"]}
+{"id": "n124", "text": "NO PARKING IN FRONT OF GATE. VEHICLES WILL BE TOWED BY TRAFFIC POLICE.", "entities": [], "tags": ["negative", "caps"]}
+{"id": "n125", "text": "How do I reach Chhatrapati Shivaji Maharaj Terminus from Andheri by local train?", "entities": [], "tags": ["negative"]}
+{"id": "n126", "text": "Sister Philomina runs the clinic at Dumka on weekends.", "entities": [{"type": "PERSON", "value": "Philomina"}], "tags": ["uncommon"]}
+{"id": "n127", "text": "श्री रामनिवास चौधरी ने जमीन के कागज जमा कर दिए हैं।", "entities": [{"type": "PERSON", "value": "रामनिवास चौधरी"}], "tags": ["devanagari"]}
+{"id": "n128", "text": "Book a cab from Rajiv Chowk to Indira Gandhi International Airport for 5 am.", "entities": [], "tags": ["negative"]}
+{"id": "n129", "text": "बुधिया मुंडा को वृद्धावस्था पेंशन कब मिलेगी?", "entities": [{"type": "PERSON", "value": "बुधिया मुंडा"}], "tags": ["devanagari", "uncommon"]}
+{"id": "n130", "text": "Yours faithfully,\nKeduovilie Kire\nHeadmaster\nhead.school@example.org", "entities": [{"type": "PERSON", "value": "Keduovilie Kire"}, {"type": "EMAIL", "value": "head.school@example.org"}], "tags": ["structured", "uncommon"]}
+{"id": "n131", "text": "कक्षा अध्यापक त्रिभुवन नारायण पाठक ने उपस्थिति कम होने की सूचना दी।", "entities": [{"type": "PERSON", "value": "त्रिभुवन नारायण पाठक"}], "tags": ["devanagari", "uncommon"]}
+{"id": "n132", "text": "भारतीय स्टेट बैंक में खाता खोलने के लिए कौन से दस्तावेज चाहिए?", "entities": [], "tags": ["negative", "devanagari"]}
+{"id": "n133", "text": "My roommate Lalthanpuia wants to learn Rust. Suggest a four week plan.", "entities": [{"type": "PERSON", "value": "Lalthanpuia"}], "tags": ["uncommon"]}
+{"id": "n134", "text": "Khriesinuo Angami has joined the Kohima office as programme lead.", "entities": [{"type": "PERSON", "value": "Khriesinuo Angami"}], "tags": ["uncommon"]}
+{"id": "n135", "text": "txn_id;payer;vpa\n88120;Mehul Zaveri;mehulz77@okicici", "entities": [{"type": "PERSON", "value": "Mehul Zaveri"}, {"type": "UPI", "value": "mehulz77@okicici"}], "tags": ["structured"]}
+{"id": "n136", "text": "Bhuvaneshwari madam ne bola assignment dobara karo, reason samajh nahi aaya", "entities": [{"type": "PERSON", "value": "Bhuvaneshwari"}], "tags": ["hinglish", "uncommon"]}
+{"id": "n137", "text": "[{\"emp\":\"Lhingneikim Haokip\",\"dept\":\"Finance\"},{\"emp\":\"Pranjal Saikia\",\"dept\":\"Legal\"}]", "entities": [{"type": "PERSON", "value": "Lhingneikim Haokip"}, {"type": "PERSON", "value": "Pranjal Saikia"}], "tags": ["structured", "uncommon"]}
+{"id": "n138", "text": "Badal drove the school van for twenty years, suggest a retirement gift. We collected money on schoolvan@kotak.", "entities": [{"type": "PERSON", "value": "Badal"}, {"type": "UPI", "value": "schoolvan@kotak"}], "tags": ["uncommon"]}
+{"id": "n139", "text": "शिकायतकर्ता गीता कुमारी और उनके पति रमाकांत ने बताया कि बिजली का बिल गलत आया है।", "entities": [{"type": "PERSON", "value": "गीता कुमारी"}, {"type": "PERSON", "value": "रमाकांत"}], "tags": ["devanagari"]}
+{"id": "n140", "text": "name: Gurnoor Sandhu\nnominee: Ekam Sandhu\nupi: gurnoor-s@oksbi\nmonthly_limit: 20000", "entities": [{"type": "PERSON", "value": "Gurnoor Sandhu"}, {"type": "PERSON", "value": "Ekam Sandhu"}, {"type": "UPI", "value": "gurnoor-s@oksbi"}], "tags": ["structured"]}
+{"id": "n141", "text": "2026-02-11 09:14:22 INFO kyc.service - verified aadhaar=290844167354 name=Hemant Solanki operator=Jagruti", "entities": [{"type": "AADHAAR", "value": "290844167354"}, {"type": "PERSON", "value": "Hemant Solanki"}, {"type": "PERSON", "value": "Jagruti"}], "tags": ["structured"]}
+{"id": "n142", "text": "The Department of Posts has revised Speed Post tariffs from October.", "entities": [], "tags": ["negative"]}
+{"id": "n143", "text": "the plumber santosh yadav charged 900 for a tap washer, paid to santoshplumb@upi, is that normal", "entities": [{"type": "PERSON", "value": "santosh yadav"}, {"type": "UPI", "value": "santoshplumb@upi"}], "tags": ["lowercase"]}
+{"id": "n144", "text": "nungshitombi shared the notes for unit 3, summarise them", "entities": [{"type": "PERSON", "value": "nungshitombi"}], "tags": ["lowercase", "uncommon"]}
+{"id": "n145", "text": "डॉ. प्रकाश आमटेकर ने मरीज को आराम करने की सलाह दी है।", "entities": [{"type": "PERSON", "value": "प्रकाश आमटेकर"}], "tags": ["devanagari"]}
+{"id": "n146", "text": "git checkout -b feature/tulsi-theme && npm run build -- --mode staging", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n147", "text": "Adv. Feroze Poonawala sent a legal notice; explain what section 138 means.", "entities": [{"type": "PERSON", "value": "Feroze Poonawala"}], "tags": ["uncommon"]}
+{"id": "n148", "text": "Rewrite: 'Hope this finds you well. Grace period ends on Friday.'", "entities": [], "tags": ["negative"]}
+{"id": "n149", "text": "Can you draft a polite reminder to Sudeshna about the overdue library books?", "entities": [{"type": "PERSON", "value": "Sudeshna"}], "tags": []}
+{"id": "n150", "text": "Ghar ka AC thanda nahi kar raha, Voltas wale ko kya bolu?", "entities": [], "tags": ["negative", "hinglish"]}
+{"id": "n151", "text": "Our Customer Success team will meet the Procurement and Legal teams on Thursday.", "entities": [], "tags": ["negative"]}
+{"id": "n152", "text": "Witness statement: I saw Rukmini Behera and Kalu Charan Jena leave the premises at about 9.40 pm.", "entities": [{"type": "PERSON", "value": "Rukmini Behera"}, {"type": "PERSON", "value": "Kalu Charan Jena"}], "tags": []}
+{"id": "n153", "text": "H. Lalrinawma is the nodal officer for this scheme.", "entities": [{"type": "PERSON", "value": "H. Lalrinawma"}], "tags": ["uncommon"]}
+{"id": "n154", "text": "how do i center a div with tailwind, tried everything", "entities": [], "tags": ["negative", "lowercase"]}
+{"id": "n155", "text": "How is Kathak different from Kuchipudi and Mohiniyattam?", "entities": [], "tags": ["negative"]}
+{"id": "n156", "text": "Is 5567-2093-4817 a valid format for the scholarship portal? Yusuf typed it with hyphens.", "entities": [{"type": "AADHAAR", "value": "5567-2093-4817"}, {"type": "PERSON", "value": "Yusuf"}], "tags": []}
+{"id": "n157", "text": "The Jhelum Express was four hours late at Itarsi Junction.", "entities": [], "tags": ["negative"]}
+{"id": "n158", "text": "I am mentoring Jhilik and Bitupan this quarter; suggest goals for two junior analysts.", "entities": [{"type": "PERSON", "value": "Jhilik"}, {"type": "PERSON", "value": "Bitupan"}], "tags": ["uncommon"]}
+{"id": "n159", "text": "Who should review the paper, Sukanta Mahapatra or Ipsita Nayak?", "entities": [{"type": "PERSON", "value": "Sukanta Mahapatra"}, {"type": "PERSON", "value": "Ipsita Nayak"}], "tags": ["uncommon"]}
+{"id": "n160", "text": "Order ID: 402-8837715-2290114\nItem: Milton Thermosteel 1L\nCourier: Blue Dart\nStatus: Out for delivery", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n161", "text": "नाम: पार्वती बिष्ट\nगाँव: रानीखेत\nपैन: CQNPB6150R", "entities": [{"type": "PERSON", "value": "पार्वती बिष्ट"}, {"type": "PAN", "value": "CQNPB6150R"}], "tags": ["devanagari", "structured"]}
+{"id": "n162", "text": "वकील इंद्रजीत लांबा ने अगली तारीख मांगी है।", "entities": [{"type": "PERSON", "value": "इंद्रजीत लांबा"}], "tags": ["devanagari", "uncommon"]}
+{"id": "n163", "text": "Suggest names for a bakery. I like short words such as Crumb or Butterfly.", "entities": [], "tags": ["negative"]}
+{"id": "n164", "text": "umeed hai ki pooja ke baad prasad sabko milega, 50 logon ka hisaab batao", "entities": [], "tags": ["negative", "hinglish", "lowercase"]}
+{"id": "n165", "text": "Sunny and Lovely are getting married in December, write the invitation text.", "entities": [{"type": "PERSON", "value": "Sunny"}, {"type": "PERSON", "value": "Lovely"}], "tags": []}
+{"id": "n166", "text": "मोहन लाल गुर्जर का मोबाइल 7014339826 बंद आ रहा है।", "entities": [{"type": "PERSON", "value": "मोहन लाल गुर्जर"}, {"type": "PHONE", "value": "7014339826"}], "tags": ["devanagari"]}
+{"id": "n167", "text": "Harpreet said the tractor loan papers are still stuck at the branch.", "entities": [{"type": "PERSON", "value": "Harpreet"}], "tags": []}
+{"id": "n168", "text": "Sahyadri School is closed on account of Ganesh Chaturthi.", "entities": [], "tags": ["negative"]}
+{"id": "n169", "text": "Yaar Manpreet ko samjhao ki bina test ke deploy mat kare", "entities": [{"type": "PERSON", "value": "Manpreet"}], "tags": ["hinglish"]}
+{"id": "n170", "text": "Split these people into two teams: Akshay, Bhavna, Clement, Dilshad, Eshwar and Gitanjali.", "entities": [{"type": "PERSON", "value": "Akshay"}, {"type": "PERSON", "value": "Bhavna"}, {"type": "PERSON", "value": "Clement"}, {"type": "PERSON", "value": "Dilshad"}, {"type": "PERSON", "value": "Eshwar"}, {"type": "PERSON", "value": "Gitanjali"}], "tags": []}
+{"id": "n171", "text": "Dear Sir or Madam, I am writing to enquire about the vacancy in your Pune office.", "entities": [], "tags": ["negative"]}
+{"id": "n172", "text": "is the summer batch at vellore cheaper than the one in manipal", "entities": [], "tags": ["negative", "lowercase"]}
+{"id": "n173", "text": "The Sardar Patel Stadium gate closes at 7 pm on match days.", "entities": [], "tags": ["negative"]}
+{"id": "n174", "text": "The defendant, Vellaisamy Karuppiah, denies all three charges. His brother Sudalaimuthu is the second accused.", "entities": [{"type": "PERSON", "value": "Vellaisamy Karuppiah"}, {"type": "PERSON", "value": "Sudalaimuthu"}], "tags": ["uncommon"]}
+{"id": "n175", "text": "माझा भाऊ संकेत पुण्यात नोकरी शोधत आहे, त्याचा बायोडाटा सुधारून द्या.", "entities": [{"type": "PERSON", "value": "संकेत"}], "tags": ["devanagari"]}
+{"id": "n176", "text": "Please introduce Temsuinla Jamir as the keynote speaker in two sentences.", "entities": [{"type": "PERSON", "value": "Temsuinla Jamir"}], "tags": ["uncommon"]}
+{"id": "n177", "text": "tenant name is abdul rahim, aadhaar 704418362958, make a rent receipt for 11500 for august", "entities": [{"type": "PERSON", "value": "abdul rahim"}, {"type": "AADHAAR", "value": "704418362958"}], "tags": ["lowercase"]}
+{"id": "n178", "text": "दिल्ली से जयपुर की सबसे सस्ती ट्रेन कौन सी है?", "entities": [], "tags": ["negative", "devanagari"]}
+{"id": "n179", "text": "What are the side effects of Ashwagandha and Shatavari taken together?", "entities": [], "tags": ["negative"]}
+{"id": "n180", "text": "Debojyoti Mukhopadhyay will present the soil sampling results after lunch.", "entities": [{"type": "PERSON", "value": "Debojyoti Mukhopadhyay"}], "tags": []}
+{"id": "n181", "text": "Perizaad Engineer asked for the revised floor plan by Friday, her mail is perizaad.e@example.com.", "entities": [{"type": "PERSON", "value": "Perizaad Engineer"}, {"type": "EMAIL", "value": "perizaad.e@example.com"}], "tags": ["uncommon"]}
+{"id": "n182", "text": "WE REGRET THAT LALBIAKZUALI HAS NOT CLEARED THE PHYSICAL TEST.", "entities": [{"type": "PERSON", "value": "LALBIAKZUALI"}], "tags": ["caps", "uncommon"]}
+{"id": "n183", "text": "The Bodhi Tree Cafe in Fort Kochi serves good filter coffee.", "entities": [], "tags": ["negative"]}
+{"id": "n184", "text": "Send the invoice to billing.desk7@example.org and copy Trupti.", "entities": [{"type": "EMAIL", "value": "billing.desk7@example.org"}, {"type": "PERSON", "value": "Trupti"}], "tags": []}
+{"id": "n185", "text": "Hamare sarpanch Dhanpat Oraon aur Phulmani Oraon ko road ke liye application likhni hai", "entities": [{"type": "PERSON", "value": "Dhanpat Oraon"}, {"type": "PERSON", "value": "Phulmani Oraon"}], "tags": ["hinglish", "uncommon"]}
+{"id": "n186", "text": "Ghanshyam kaka ke liye shaadi ki saalgirah ka message chahiye", "entities": [{"type": "PERSON", "value": "Ghanshyam"}], "tags": ["hinglish", "uncommon"]}
+{"id": "n187", "text": "KYC pending for Parminder Kaur, Aadhaar 635204188971, PAN EZTPK2096M.", "entities": [{"type": "PERSON", "value": "Parminder Kaur"}, {"type": "AADHAAR", "value": "635204188971"}, {"type": "PAN", "value": "EZTPK2096M"}], "tags": ["structured"]}
+{"id": "n188", "text": "Write a short note on Durga Puja pandals in Kolkata.", "entities": [], "tags": ["negative"]}
+{"id": "n189", "text": "Convert the PM Kisan eligibility rules into a simple checklist.", "entities": [], "tags": ["negative"]}
+{"id": "n190", "text": "Give me a recipe for Hyderabadi Biryani and Mirchi Ka Salan for eight people.", "entities": [], "tags": ["negative"]}
+{"id": "n191", "text": "Aaj mausam bahut accha hai, chalo Marine Drive chalte hain", "entities": [], "tags": ["negative", "hinglish"]}
+{"id": "n192", "text": "Prepare a one page bio of our new trustees, Meenakshi Sundaresan and Hoshang Bharucha, for the annual report.", "entities": [{"type": "PERSON", "value": "Meenakshi Sundaresan"}, {"type": "PERSON", "value": "Hoshang Bharucha"}], "tags": []}
+{"id": "n193", "text": "On Tue, 3 Feb 2026, Charulata Sen wrote:\n> The venue has changed to Hall B.\nNoted, thanks.\n- Joydeep", "entities": [{"type": "PERSON", "value": "Charulata Sen"}, {"type": "PERSON", "value": "Joydeep"}], "tags": ["structured"]}
+{"id": "n194", "text": "Shortlisted: Kuldeep Rathva, Mary Kharkongor, Sivagami Chidambaram. Draft the invite mail.", "entities": [{"type": "PERSON", "value": "Kuldeep Rathva"}, {"type": "PERSON", "value": "Mary Kharkongor"}, {"type": "PERSON", "value": "Sivagami Chidambaram"}], "tags": ["uncommon"]}
+{"id": "n195", "text": "guddu ko 500 bhej diye guddu1987@ybl pe, screenshot bhi hai", "entities": [{"type": "PERSON", "value": "guddu"}, {"type": "UPI", "value": "guddu1987@ybl"}], "tags": ["hinglish", "lowercase"]}
+{"id": "n196", "text": "Discharge summary\nPt: Gopalakrishnan Nair, 58/M\nDx: acute gastritis\nConsultant: Dr Susan Kurien", "entities": [{"type": "PERSON", "value": "Gopalakrishnan Nair"}, {"type": "PERSON", "value": "Susan Kurien"}], "tags": ["structured"]}
+{"id": "n197", "text": "Kal Irfan bhai ke yahan daawat hai, kya gift le jau?", "entities": [{"type": "PERSON", "value": "Irfan"}], "tags": ["hinglish"]}
+{"id": "n198", "text": "Our tenant Pradyumna Kulkarni and his wife Mrunal gave notice on the 4th. What does the law say about the deposit?", "entities": [{"type": "PERSON", "value": "Pradyumna Kulkarni"}, {"type": "PERSON", "value": "Mrunal"}], "tags": []}
+{"id": "n199", "text": "Our Diwali sale starts Monday: 20% off on Kanjeevaram, Banarasi and Chanderi sarees.", "entities": [], "tags": ["negative"]}
+{"id": "n200", "text": "Alphonso, Kesar and Dasheri: which mango has the highest pulp content?", "entities": [], "tags": ["negative"]}
+{"id": "n201", "text": "neha bol rahi thi ki meeting cancel ho gayi, sach hai kya", "entities": [{"type": "PERSON", "value": "neha"}], "tags": ["hinglish", "lowercase"]}
+{"id": "n202", "text": "id,name,city,amount\n101,Ritesh Jaiswal,Bhilai,4500\n102,Noor Jahan,Malda,3900\n103,Xavier Lobo,Margao,7100", "entities": [{"type": "PERSON", "value": "Ritesh Jaiswal"}, {"type": "PERSON", "value": "Noor Jahan"}, {"type": "PERSON", "value": "Xavier Lobo"}], "tags": ["structured"]}
+{"id": "n203", "text": "From: Rajalakshmi Iyer <r.iyer@example.org>\nTo: accounts\nSubject: Revised quote\n\nPlease see the attached quote.", "entities": [{"type": "PERSON", "value": "Rajalakshmi Iyer"}, {"type": "EMAIL", "value": "r.iyer@example.org"}], "tags": ["structured"]}
+{"id": "n204", "text": "2026-01-08 22:10:03 WARN scheduler.Worker - job 918273645546 retried 3 times, host=ganga-02", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n205", "text": "Compare Royal Enfield Himalayan with the KTM Adventure for Ladakh.", "entities": [], "tags": ["negative"]}
+{"id": "n206", "text": "Maasi Shakuntala aur mausaji Triloki Nath Haridwar ja rahe hain, 3 din ka plan do", "entities": [{"type": "PERSON", "value": "Shakuntala"}, {"type": "PERSON", "value": "Triloki Nath"}], "tags": ["hinglish", "uncommon"]}
+{"id": "n207", "text": "Dear Mr. Ponnuswamy,\nYour request for a duplicate passbook is being processed.\nBranch Manager", "entities": [{"type": "PERSON", "value": "Ponnuswamy"}], "tags": ["structured"]}
+{"id": "n208", "text": "Is Crocin the same as Dolo 650? Can it be taken with Pan D?", "entities": [], "tags": ["negative"]}
+{"id": "n209", "text": "{\"product\": \"Nirma Super\", \"sku\": \"ABCDE12345\", \"warehouse\": \"Kalyan\", \"qty\": 40}", "entities": [], "tags": ["negative", "structured"]}
+{"id": "n210", "text": "need a caption for my friend mridusmita's dance video", "entities": [{"type": "PERSON", "value": "mridusmita"}], "tags": ["lowercase", "uncommon"]}
+{"id": "n211", "text": "Please thank Baby John for fixing the generator.", "entities": [{"type": "PERSON", "value": "Baby John"}], "tags": []}
+{"id": "n212", "text": "Prince didn't submit his homework again, write a note to his parents.", "entities": [{"type": "PERSON", "value": "Prince"}], "tags": []}
+{"id": "n213", "text": "Draft a tweet about the Kaveri water level at Mettur.", "entities": [], "tags": ["negative"]}
+{"id": "n214", "text": "Attendance 14 Jan\n1. Ayesha Khatun - P\n2. Biswajit Pradhan - A\n3. Devika Pillai - P\n4. Sonam Dorjee - P", "entities": [{"type": "PERSON", "value": "Ayesha Khatun"}, {"type": "PERSON", "value": "Biswajit Pradhan"}, {"type": "PERSON", "value": "Devika Pillai"}, {"type": "PERSON", "value": "Sonam Dorjee"}], "tags": ["structured"]}
+{"id": "n215", "text": "Mere bhai Aftab ka resume theek kar do, fresher hai BCom wala, email aftab.bcom@example.org", "entities": [{"type": "PERSON", "value": "Aftab"}, {"type": "EMAIL", "value": "aftab.bcom@example.org"}], "tags": ["hinglish"]}
+{"id": "n216", "text": "SELECT CITY, SUM(AMOUNT) FROM SALES WHERE STATE = 'KERALA' GROUP BY CITY;", "entities": [], "tags": ["negative", "caps", "structured"]}
+{"id": "n217", "text": "PASSENGER NAZNEEN BEGUM SEAT B2 41 STATUS CNF MOB 8527063194", "entities": [{"type": "PERSON", "value": "NAZNEEN BEGUM"}, {"type": "PHONE", "value": "8527063194"}], "tags": ["caps", "structured"]}
+{"id": "n218", "text": "Summarise the plot of a typical Panchatantra story in five lines.", "entities": [], "tags": ["negative"]}
+{"id": "n219", "text": "hey can u check what snehal wrote in the last para, sounds off to me", "entities": [{"type": "PERSON", "value": "snehal"}], "tags": ["lowercase"]}
+{"id": "n220", "text": "Update my contact email from old_box21@example.in to newbox.21@example.com in this letter.", "entities": [{"type": "EMAIL", "value": "old_box21@example.in"}, {"type": "EMAIL", "value": "newbox.21@example.com"}], "tags": []}

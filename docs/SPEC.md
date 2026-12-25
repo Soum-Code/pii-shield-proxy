@@ -17,7 +17,7 @@ PII-Shield Proxy sits between the application and an OpenAI-compatible API. It s
 | `PHONE` | Indian mobile numbers, with or without `+91`, `91`, `0`, spaces or hyphens. |
 | `UPI` | `name@handle` with a known UPI handle; unknown handles when payment wording is nearby. |
 | `EMAIL` | Standard addresses, including internal domains. |
-| `PERSON` | spaCy named entity recognition through Presidio, plus a list of Indian names, common name endings, and cue phrases such as "my name is" and "mera naam". |
+| `PERSON` | spaCy named entity recognition through Presidio, plus a list of Indian names (matched by sound, in Latin or Devanagari), common name endings, table and JSON fields that hold names, and cue phrases such as "my name is" and "mera naam". |
 
 **Policy: when unsure, redact.** A false alarm is put back in the reply. A leak cannot be undone.
 
@@ -48,7 +48,7 @@ Set before the first run on the first held-out set.
 | `PERSON` recall (any overlap) | at least 0.70 |
 | Added latency, p95, short prompts, one at a time | at most 50 ms |
 
-Both held-out sets were written by separate agents that did not see the detector. The first was later used to tune name detection, so accuracy is now reported on the second. Actual results, including misses, are in [the benchmark](../eval/results/benchmark.md).
+All three held-out sets were written by separate agents that did not see the detector. The first two were later used to tune name detection, so accuracy is now reported on the third. Actual results, including misses, are in [the benchmark](../eval/results/benchmark.md).
 
 ## Folder tree
 

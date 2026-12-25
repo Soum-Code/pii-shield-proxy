@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from collections.abc import Iterator
 
 from presidio_analyzer import EntityRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpArtifacts
@@ -10,6 +11,7 @@ from presidio_analyzer.predefined_recognizers import InAadhaarRecognizer
 from pii_shield.names import (
     CAPITALIZED_NAMES,
     DEVANAGARI_NAMES,
+    DEVANAGARI_WORDS,
     NAMES,
     NOT_A_PERSON_AFTER,
     NOT_NAMES,
@@ -219,7 +221,10 @@ _ROLES = (
     "driver|maid|cook|tenant|landlord|landlady|student|teacher|tutor|client|patient|employee"
     "|colleague|friend|neighbou?r|brother|sister|wife|husband|son|daughter|mother|father|uncle"
     "|aunt|nominee|applicant|candidate|proprietor|guarantor|witness|complainant|contact person"
+    "|recipient|beneficiary|payee|payer|passenger|guest|assignee|beti|beta|behen|bhai|dost|padosi"
+    "|pati|patni|mummy|papa|chacha|chachi|mama|mami|mausi|bua|dada|dadi|nana|nani"
 )
+_DEVANAGARI = r"[\u0900-\u0963\u0970-\u097f]+"
 
 
 class NameCueRecognizer(EntityRecognizer):
@@ -240,12 +245,37 @@ class NameCueRecognizer(EntityRecognizer):
             rf"\b(?:mr|mrs|ms|miss|dr|shri|shree|sri|smt|kumari|adv|prof|er)\b\.?[ ]({_FULL})",
             re.IGNORECASE,
         ),
-        re.compile(rf"\b({_WORD})[ ](?:ji|bhai|bhaiya|didi|sahab|saab|garu|anna)\b", re.IGNORECASE),
+        re.compile(
+            rf"\b({_WORD})[ ](?:ji|bhai|bhaiya|didi|sahab|saab|garu|anna|aunty|uncle"
+            r"|chacha|chachi|akka|amma|babu|madam|sir|tai|dada|ben|bhau)\b",
+            re.IGNORECASE,
+        ),
         re.compile(rf"\b(?:i am|i'm|main|{_ROLES})[ :,]+({_CAPITALIZED})", re.IGNORECASE),
         # Chat exports: "[12/11, 9:14] Divya: hi" and "12/11/26, 9:14 - Divya: hi".
         re.compile(r"(?m)^.{0,30}\d(?:[ ]?[APap][Mm])?(?:\]| -) ([^\W\d_][\w .']{1,40}):"),
         # Initials, as in "P. Shetty" and "K. R. Meenakshi".
         re.compile(r"(?<![A-Za-z0-9.])((?:[A-Z]\.[ ]?){1,3}[A-Z][a-z]{2,})"),
+        # Greetings and signatures.
+        re.compile(rf"\b(?:hi|hello|hey|dear|namaste|cc)[ ]({_CAPITALIZED})(?=[ ]?[,!:\n])", re.I),
+        re.compile(
+            r"\b(?:regards|thanks|thank you|sincerely|faithfully|cheers|signed|by)[,.]?[ ]?\r?\n\s*"
+            rf"({_CAPITALIZED})",
+            re.IGNORECASE,
+        ),
+        # "Meera, please call" and "Meera, can you call" at the start of a line.
+        re.compile(r"(?m)^([A-Z][a-z]{2,}),[ ](?:please|pls|kindly|can you|could you|will you)\b"),
+        # A quoted value, as in `"payer":"asha rao"`. One word must have a capital.
+        re.compile(
+            rf"\b(?:{_ROLES}|customer|user|member|owner|holder|author|sender|receiver|doctor|agent)"
+            r"(?:_?name)?[\"']?[ ]?[:=][ ]?[\"']"
+            r"((?-i:[A-Z][a-z]+)|[^\W\d_][^\W\d_.']*(?:[ ][^\W\d_][^\W\d_.']*\.?){1,3})[\"']",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"(?:श्री|श्रीमती|सुश्री|डॉ\.?|पुत्र|पुत्री|पत्नी|भवदीय,?|प्रार्थी|खाताधारक:?|नाव)\s+"
+            rf"({_DEVANAGARI}(?:[ ]{_DEVANAGARI})?)"
+        ),
+        re.compile(rf"({_DEVANAGARI})[ ](?:जी|दीदी|भैया|भाई|साहब|आंटी|अंकल|मैडम|सर)(?!{_DEVANAGARI})"),
         re.compile(r"मैं[ ]+([\u0900-\u097f]+(?:[ ][\u0900-\u097f]+)?)[ ]+(?:बोल|हूँ|हूं)"),
         re.compile(r"(?:मेरा नाम|नाम)[ :]+([\u0900-\u097f]+(?:[ ](?!है|हूँ|और)[\u0900-\u097f]+)?)"),
     )
@@ -263,15 +293,124 @@ class NameCueRecognizer(EntityRecognizer):
             RecognizerResult("PERSON", match.start(1), match.end(1), 0.6)
             for cue in self.cues
             for match in cue.finditer(text)
-        ]
+        ] + [RecognizerResult("PERSON", start, end, 0.6) for start, end in _name_cells(text)]
+
+
+_NAME_COLUMN = re.compile(
+    rf"\b(?:names?|naam|{_ROLES}|customer|member|owner|holder|sender|receiver|doctor|agent)\b"
+    r"|(?<=[a-z])(?-i:Name)\b",
+    re.IGNORECASE,
+)
+_NOT_NAME_COLUMN = re.compile(
+    r"id|no|num|number|code|type|phone|mobile|email|age|status|count|bank|branch|company|product"
+    r"|item|file|city|date|address|aadhaar|pan|upi|host|user ?name",
+    re.IGNORECASE,
+)
+
+
+def _name_cells(text: str) -> Iterator[tuple[int, int]]:
+    """Find the cells under a heading such as "name" or "patient" in a delimited table."""
+    delimiter, width, columns = "", 0, list[int]()
+    offset = 0
+    for line in text.splitlines(keepends=True):
+        cells = line.rstrip().split(delimiter) if delimiter else []
+        if not columns or len(cells) != width:
+            delimiter = max(",|;\t", key=line.count)
+            cells = line.rstrip().split(delimiter)
+            width = len(cells)
+            headings = [re.sub(r"[_\W]+", " ", cell).strip() for cell in cells]
+            columns = [
+                index
+                for index, heading in enumerate(headings)
+                if len(heading) <= 30
+                and _NAME_COLUMN.search(heading)
+                and not any(_NOT_NAME_COLUMN.fullmatch(word) for word in heading.split())
+            ]
+            if width < 2 or max(map(len, headings)) > 30:
+                columns = []
+        else:
+            for index in columns:
+                cell = cells[index]
+                value = cell.strip(" \"'")
+                if len(value) > 1 and len(value) <= 60 and re.fullmatch(r"[^\d@:/\\=]+", value):
+                    start = offset + sum(len(c) + 1 for c in cells[:index]) + cell.index(value)
+                    yield start, start + len(value)
+        offset += len(line)
 
 
 # Endings of many Indian names, such as Pendharkar, Daruwalla and Sukhwinder.
 _NAME_ENDING = re.compile(
-    r"(?!(?:bangla|pra|kedar|badri|amar)(?:desh|nath)$)"
+    r"(?!(?:bangla|pra|kedar|badri|amar)(?:desh|nath)$|refresh$|pandas$|lambdas$)"
+    r"(?!.*(?:rem[ai]+nder|cylinder|finder|binder|grinder|hinder|tinder)$)"
     r"[a-z]{3,}(?:kar|walla?|wala|appa|amma|nathan|swamy|m[ou]o?rthy|jeet|preet|inder|endran?"
     r"|esh|bhai|ben|nath|ullah|uddin|lingam|mohan|kumar|kumari|reddy|singh|das|dev|raj)"
 )
+
+
+_SOUND_RULES = [
+    (re.compile(pattern), sound)
+    for pattern, sound in (
+        ("ph", "f"),
+        ("sh", "s"),
+        ("c(?!h)|q", "k"),
+        ("(?<=[bcdgjkpt])h", ""),
+        ("x", "ks"),
+        ("ee|y", "i"),
+        ("oo", "u"),
+        ("ou", "au"),
+        ("w", "v"),
+        ("z", "j"),
+        ("m(?=[bp])", "n"),
+        (r"(.)\1+", r"\1"),
+    )
+]
+
+
+def _sound(word: str) -> str:
+    """Reduce spelling variants, such as Pooja and Puja, to one form."""
+    for pattern, sound in _SOUND_RULES:
+        word = pattern.sub(sound, word)
+    return word
+
+
+_SOUNDS = frozenset(sound for name in NAMES if len(sound := _sound(name)) >= 4)
+
+_CONSONANTS = dict(
+    zip("कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ", "kkggnccjjnttddnttddnpfbbmirlvssshl", strict=True)
+)
+_VOWELS = dict(
+    zip(
+        "अआइईउऊऋएऐओऔािीुूृेैोौॉॅऑ",
+        "a a i i u u ri e ai o au a i i u u ri e ai o au o e o".split(),
+        strict=True,
+    )
+)
+
+
+def _without_short_a(sound: str) -> set[str]:
+    """The sound with each choice of non-initial "a" left out."""
+    forms = {sound[:1]}
+    for char in sound[1:]:
+        forms = {form + char for form in forms} | (forms if char == "a" else set())
+    return {_sound(form) for form in forms}
+
+
+_DEVANAGARI_NOT_ALONE = DEVANAGARI_WORDS | NOT_NAMES
+
+# Devanagari does not write the short "a", so राकेश reads as "rakes" but रमेश as "rmes".
+_WRITTEN_SOUNDS = frozenset(
+    form for sound in _SOUNDS for form in _without_short_a(sound) if len(form) >= 4
+)
+
+
+def _written_sounds(word: str) -> set[str]:
+    """The Latin sound of a Devanagari word as written, with either reading of a nasal dot."""
+    letters = [
+        _CONSONANTS.get(char) or _VOWELS.get(char) or ("N" if char in "ंँ" else "")
+        for char in unicodedata.normalize("NFD", word)
+    ]
+    sound = "".join(letters)
+    return {_sound(sound.replace("N", nasal)) for nasal in "nm"}
 
 
 class NameListRecognizer(EntityRecognizer):
@@ -288,12 +427,23 @@ class NameListRecognizer(EntityRecognizer):
     @staticmethod
     def _is_name(word: str) -> bool:
         lower = word.lower()
-        return (
-            lower in NAMES
-            or word in DEVANAGARI_NAMES
-            or (word[0].isupper() and lower in CAPITALIZED_NAMES)
-            or (word[0].isupper() and _NAME_ENDING.fullmatch(lower) is not None)
+        if "\u0900" <= word[0] <= "\u097f":
+            return word not in _DEVANAGARI_NOT_ALONE and (
+                word in DEVANAGARI_NAMES or not _WRITTEN_SOUNDS.isdisjoint(_written_sounds(word))
+            )
+        return lower in NAMES or (
+            word[0].isupper()
+            and (
+                lower in CAPITALIZED_NAMES
+                or _NAME_ENDING.fullmatch(lower) is not None
+                or (len(word) >= 5 and lower not in NOT_NAMES and _sound(lower) in _SOUNDS)
+            )
         )
+
+    @classmethod
+    def _joins_a_name(cls, word: str) -> bool:
+        """True for words that are names only beside one, as in "pooja salunkhe"."""
+        return cls._is_name(word) or word.lower() in CAPITALIZED_NAMES or word in DEVANAGARI_WORDS
 
     @staticmethod
     def _is_business(word: str) -> bool:
@@ -322,7 +472,7 @@ class NameListRecognizer(EntityRecognizer):
             first = last = index
             while first > 0 and adjacent(first - 1):
                 before = words[first - 1][0]
-                if not (self._is_name(before) or self._is_initial(before)):
+                if not (self._joins_a_name(before) or self._is_initial(before)):
                     break
                 first -= 1
             capitalized = words[index][0][0].isupper()
@@ -332,7 +482,7 @@ class NameListRecognizer(EntityRecognizer):
                 following = words[last + 1][0]
                 lower = following.lower()
                 if self._is_business(following) or not (
-                    self._is_name(following)
+                    self._joins_a_name(following)
                     or self._is_initial(following)
                     or (capitalized and following.istitle() and lower not in NOT_NAMES)
                     or (shouted and following.isupper() and lower not in NOT_NAMES)

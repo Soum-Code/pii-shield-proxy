@@ -112,3 +112,35 @@ def test_no_detected_character_is_lost_when_spans_overlap():
         Span("PHONE", 5, 15),
         Span("PERSON", 16, 21),
     ]
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("कल हरप्रीत आएगी", "हरप्रीत"),  # Only the Latin spelling is listed.
+        ("यह फ़ाइल पुत्र ओंकारनाथ की है", "ओंकारनाथ"),
+        ("roll|student|marks\n03|zilpha tenn|81", "zilpha tenn"),
+        ("id,Customer Name,city\n4,Quenby Orr,Pune", "Quenby Orr"),
+        ('{"payer":"zilpha tenn","amount":20}', "zilpha tenn"),
+        ("Please review.\n\nRegards,\nQuenby", "Quenby"),
+        ("meri beti Quenby ko fever hai", "Quenby"),
+        ("hi i am pooja salunkhe", "pooja salunkhe"),
+        ("Call Pradipp today", "Pradipp"),
+        ("कल विजय आएगा", "विजय"),
+        ("vikas ko call karo", "vikas"),
+    ],
+)
+def test_finds_names_from_their_setting_or_sound(detector, text, name):
+    assert any(name in value for _, value in found(detector, text, names=True))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Refresh the page. Remainder is zero.",
+        "id,file name,size\n4,quarterly summary,20",
+        "मंदिर में खाना राज्य सरकार देती है",
+    ],
+)
+def test_new_name_rules_ignore_ordinary_words(detector, text):
+    assert found(detector, text, names=True) == []

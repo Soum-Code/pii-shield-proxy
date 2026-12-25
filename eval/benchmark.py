@@ -5,6 +5,7 @@ Writes eval/results/benchmark.json and benchmark.md. Exits 1 on any structured l
 """
 
 import json
+import os
 import platform
 import re
 import statistics
@@ -22,7 +23,7 @@ from pii_shield.config import Settings
 from pii_shield.detector import Detector
 
 HERE = Path(__file__).parent
-PROXY = "http://127.0.0.1:8000"
+PROXY = f"http://127.0.0.1:{os.environ.get('PROXY_PORT', '8000')}"
 MOCK = "http://127.0.0.1:9000"
 URL = "/v1/chat/completions"
 ROUNDS = 1
@@ -191,15 +192,15 @@ def report(results: dict[str, Any]) -> str:
         "## Leaks",
         "",
         "Prompts with all or part of a value sent upstream, and raw values in logs. The tuning "
-        'set also counts titles such as "Mrs." as part of a name.',
+        'sets include one that counts titles such as "Mrs." as part of a name.',
         "",
-        "| Type | Held-out set | Tuning set | Logs |",
+        "| Type | Held-out set | Tuning sets | Logs |",
         "|---|---|---|---|",
     ]
     traffic = results["traffic"]
     for kind in TYPES:
         sent = traffic["upstream_leaks"][kind]
-        blind = sum(row_id.startswith("k") for row_id in sent)
+        blind = sum(row_id.startswith("n") for row_id in sent)
         logged = len(traffic["log_leaks"][kind])
         lines.append(f"| {kind} | {blind} | {len(sent) - blind} | {logged} |")
     lines += [
@@ -229,10 +230,11 @@ def report(results: dict[str, Any]) -> str:
 
 
 def main() -> int:
-    # The first set was later used to tune name detection, so accuracy is reported on
-    # the second, which was not. Leaks are checked on both.
-    rows = load(HERE / "heldout2.jsonl")
-    traffic = measure_traffic(rows + load(HERE / "heldout.jsonl"))
+    # The first two sets were later used to tune name detection, so accuracy is reported
+    # on the third, which was not. Leaks are checked on all of them.
+    rows = load(HERE / "heldout3.jsonl")
+    tuning = load(HERE / "heldout.jsonl") + load(HERE / "heldout2.jsonl")
+    traffic = measure_traffic(rows + tuning)
     detector = Detector(Settings().spacy_model)
     results = {
         "date": time.strftime("%Y-%m-%d"),
