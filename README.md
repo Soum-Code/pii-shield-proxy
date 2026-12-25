@@ -197,3 +197,7 @@ CI runs the linter, type checks, tests and this benchmark on every push.
 | `eval/` | Test sets, benchmark and results |
 | `tests/` | Unit, streaming and leak tests |
 | `docs/` | Specification, threat model and architecture |
+
+## Licence
+
+[MIT](LICENSE)
