@@ -76,7 +76,15 @@ from openai import OpenAI
 client = OpenAI(base_url="http://127.0.0.1:8000/v1")
 ```
 
-This has been tested with the OpenAI Python client against the mock, not yet against a real LLM. A real model may reword a placeholder, and a reworded one is not restored.
+Tested with one real model so far: `qwen3.5-4b`, running locally in LM Studio with thinking turned off. The same 8 requests were sent twice, with the same result each time:
+
+| Result | Replies |
+|---|---|
+| Every requested value restored | 5 of 8 |
+| Model refused, or left the name out | 3 of 8 |
+| Placeholder came back unrestored | 0 of 8 |
+
+It refused to copy a record because the placeholders looked like personal data. Hosted models such as OpenAI's have not been tested. Any model may reword a placeholder, and a reworded one is not restored.
 
 To check a model, install the [development setup](#develop), set your key, and give the model's name. It sends 8 short requests with made-up data, and your provider may charge for them:
 
@@ -87,6 +95,8 @@ $env:OPENAI_API_KEY = [Net.NetworkCredential]::new("", (Read-Host "API key" -AsS
 ```powershell
 .venv\Scripts\python -m eval.real_llm_check MODEL
 ```
+
+For a model on your own machine, use `http://host.docker.internal:PORT` as the address and any text as the key. If a slow model times out while thinking, add `none` after its name.
 
 ## How it works
 

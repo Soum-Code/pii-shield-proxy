@@ -1,6 +1,7 @@
 """Check that a real LLM's replies come back with the originals restored.
 
-Usage: python -m eval.real_llm_check MODEL
+Usage: python -m eval.real_llm_check MODEL [REASONING_EFFORT]
+Use "none" as the effort if a slow local model times out while thinking.
 Needs the Compose stack running with UPSTREAM_BASE_URL set, and the API key in
 OPENAI_API_KEY. All personal data below is made up. Sends 8 short requests, and exits 1
 if a reply is missing an original or still has a placeholder.
@@ -54,9 +55,9 @@ def problems(reply: str, expected: list[str]) -> list[str]:
     return missing + [f"left as {match[0]}" for match in LEFTOVER.finditer(reply)]
 
 
-def ask(client: httpx.Client, model: str, instruction: str, stream: bool) -> str:
+def ask(client: httpx.Client, options: dict[str, str], instruction: str, stream: bool) -> str:
     body = {
-        "model": model,
+        **options,
         "messages": [{"role": "user", "content": f"{instruction}\n\n{RECORD}"}],
         "stream": stream,
     }
@@ -80,22 +81,26 @@ def ask(client: httpx.Client, model: str, instruction: str, stream: bool) -> str
 
 def main() -> int:
     key = os.environ.get("OPENAI_API_KEY")
-    if len(sys.argv) != 2 or not key:
-        sys.exit("Set OPENAI_API_KEY, then run: python -m eval.real_llm_check MODEL")
+    if len(sys.argv) not in (2, 3) or not key:
+        sys.exit("Set OPENAI_API_KEY, then: python -m eval.real_llm_check MODEL [REASONING_EFFORT]")
     runs = [(*task, False) for task in TASKS] + [(*task, True) for task in TASKS[:2]]
-    failed = 0
+    options = dict(zip(("model", "reasoning_effort"), sys.argv[1:], strict=False))
+    results = {"ok": 0, "NOT RESTORED": 0, "LEFT OUT": 0}
     headers = {"authorization": f"Bearer {key}"}
     with httpx.Client(base_url=PROXY, headers=headers, timeout=90) as client:
         for name, instruction, expected, stream in runs:
-            reply = ask(client, sys.argv[1], instruction, stream)
+            reply = ask(client, options, instruction, stream)
             found = problems(reply, expected)
-            failed += bool(found)
+            # LEFT OUT means the model refused or skipped a value: read the reply to be sure.
+            unrestored = any(problem.startswith("left as") for problem in found)
+            result = "NOT RESTORED" if unrestored else "LEFT OUT" if found else "ok"
+            results[result] += 1
             label = f"{name} (streamed)" if stream else name
-            print(f"{'FAIL' if found else 'ok  '} {label}")
+            print(f"{result:<13}{label}")
             if found:
                 print(f"     {'; '.join(found)}\n     Reply: {reply!r}")
-    print(f"\n{len(runs) - failed} of {len(runs)} replies fully restored.")
-    return 1 if failed else 0
+    print(f"\n{len(runs)} replies: {', '.join(f'{n} {name}' for name, n in results.items())}")
+    return 0 if results["ok"] == len(runs) else 1
 
 
 if __name__ == "__main__":
